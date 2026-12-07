@@ -15,6 +15,16 @@ export function show() {
     img_obj.src = "developer_photo/developer_photo.jpg";
     developer_photo_main.appendChild(img_obj);
 
+    const developer_photo_title = document.createElement("div");
+    developer_photo_title.classList.add("developer_photo-title");
+    developer_photo_title.textContent = 'DEVELOPER';
+    developer_photo_main.appendChild(developer_photo_title);
+
+    const developer_photo_title2 = document.createElement("div");
+    developer_photo_title2.classList.add("developer_photo-title2");
+    developer_photo_title2.innerHTML = "this is my real photo<br/>I'm 20 years old here";
+    developer_photo_main.appendChild(developer_photo_title2);
+
     const actions = [
         [show_after, () => developer_photo_main.classList.add("developer_photo-main-en")],
         [hide_after, () => developer_photo_main.classList.remove("developer_photo-main-en")],

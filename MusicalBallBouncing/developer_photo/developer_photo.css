@@ -42,3 +42,47 @@
 
     object-fit: contain;
 }
+
+.developer_photo-title {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+
+    font-size: min(10vh, 10vw);
+
+    color: #ff8000;
+    text-shadow: 0px 0px 15px #000000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    transform: translateY(27%);
+
+    overflow: hidden;
+}
+
+.developer_photo-title2 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+
+    font-size: min(4vh, 4vw);
+
+    color: #ffffff;
+    text-shadow: 0px 0px 15px #000000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    transform: translateY(38%);
+
+    overflow: hidden;
+}
