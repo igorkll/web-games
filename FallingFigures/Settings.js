@@ -1,5 +1,7 @@
 import * as Main from './Main.js';
 
+
+
 document.getElementById("goto-settings").addEventListener("click", () => {
     Main.selectScene("scene-settings");
 });
