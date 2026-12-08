@@ -19,11 +19,9 @@ html, body {
     overflow: hidden !important;
     overscroll-behavior: none;
     touch-action: none;
-
     user-select: none;
 
     font-size: 30px;
-
     font-family: "Sevenish";
 }
 
@@ -34,7 +32,6 @@ img {
 body {
     background-color: #000000;
     position: relative;
-    overflow: hidden;
 }
 
 .background {
@@ -61,10 +58,12 @@ body {
     left: 50%;
     transform: translate(-50%, -50%);
 
-    width: min(400px, 80%);
-    height: min(600px, 80%);
+    width: min(400px, 90%);
+    height: min(600px, 90%);
 
     background-color: #ffffff5b;
     backdrop-filter: blur(10px);
     border-radius: 30px;
+
+    border: 2px solid #ffffff93;
 }
