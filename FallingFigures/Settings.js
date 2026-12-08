@@ -10,20 +10,20 @@ export function calcEffectsVolume(storage) {
     return (storage.master_volume ?? Consts.DEF_MASTER_VOLUME) * (storage.effects_volume ?? Consts.DEF_EFFECTS_VOLUME);
 }
 
-function bindSliderToSetting(id, setting, callback=null) {
+function bindSliderToSetting(id, setting, defkey, callback=null) {
     const _storage = Storage.getStorage();
     const element = document.getElementById(id);
-    element.value = _storage[setting];
+    element.value = _storage[setting] ?? Consts[defkey];
     
     element.addEventListener("input", (e) => {
-        const new_value = e.target.value;
+        const new_value = Number(e.target.value);
         const new_storage = Storage.getStorage();
         new_storage[setting] = new_value;
         if (callback) callback(new_storage);
     });
 
     element.addEventListener("change", (e) => {
-        const new_value = e.target.value;
+        const new_value = Number(e.target.value);
         const new_storage = Storage.getStorage();
         new_storage[setting] = new_value;
         Storage.setStorage(new_storage);
@@ -35,9 +35,9 @@ function updateMusicVolume(new_storage) {
     Main.setMusicVolume(calcMusicVolume(new_storage));
 }
 
-bindSliderToSetting("volume-master", "master_volume", updateMusicVolume);
-bindSliderToSetting("volume-music", "music_volume", updateMusicVolume);
-bindSliderToSetting("volume-effects", "effects_volume");
+bindSliderToSetting("volume-master", "master_volume", "DEF_MASTER_VOLUME", updateMusicVolume);
+bindSliderToSetting("volume-music", "music_volume", "DEF_MUSIC_VOLUME", updateMusicVolume);
+bindSliderToSetting("volume-effects", "effects_volume", "DEF_EFFECTS_VOLUME");
 
 document.getElementById("goto-settings").addEventListener("click", () => {
     Main.selectScene("scene-settings");
