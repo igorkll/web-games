@@ -1,5 +1,33 @@
 import * as Main from './Main.js';
+import * as Storage from './Storage.js';
+import * as Consts from './Consts.js';
+
+let game_size_x;
+let game_size_y;
+let game_array;
 
 export function start() {
+    const game_zone = document.getElementById("game-zone");
+    game_zone.replaceChildren();
+
+    game_array = [];
+    
+    const settings = Storage.getStorage();
+    game_size_x = settings.size_x ?? Consts.DEF_SIZE_X;
+    game_size_y = settings.size_y ?? Consts.DEF_SIZE_Y;
+
+    for (let iy = 0; iy < game_size_y; iy++) {
+        game_array[iy] = [];
+        for (let ix = 0; ix < game_size_x; ix++) {
+            const element = document.createElement("div")
+            element.classList.add("game-block");
+
+            game_array[iy][ix] = element;
+            game_zone.appendChild(element);
+        }
+    }
+
+
+
     Main.selectScene("scene-game");
 }
