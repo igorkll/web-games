@@ -1,7 +1,8 @@
 import * as BackgroundList from './backgrounds/BackgroundList.js';
+import * as MusicList from './music/MusicList.js';
 import * as Consts from './Consts.js';
 
-function selectBackground(path, instantly=false) {
+export function selectBackground(path, instantly=false) {
     const old_backgrounds = document.querySelectorAll(".background");
 
     if (instantly) {
@@ -33,5 +34,22 @@ function selectBackground(path, instantly=false) {
     }
 }
 
+const audio = new Audio();
+audio.loop = true;
+
+let musicStarted = false;
+
+export function selectMusic(path) {
+    musicStarted = true;
+    audio.src = path;
+    audio.load();
+    audio.play();
+}
+
 selectBackground(BackgroundList.list[0].url, true);
-setTimeout(() => selectBackground(BackgroundList.list[1].url), 2000);
+
+document.addEventListener("click", () => {
+    if (!musicStarted) {
+        selectMusic(MusicList.list[0].url);
+    }
+});
