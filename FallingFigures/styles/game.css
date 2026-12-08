@@ -60,10 +60,10 @@
     display: none;
     flex-direction: row;
     justify-content: flex-start;
-    align-items: flex-start;
+    align-items: stretch;
 
-    padding: 15px;
-    gap: 15px;
+    padding: 5px;
+    gap: 5px;
 
     border-radius: 10px;
     border: 2px solid #ffffff93;
@@ -76,4 +76,41 @@
 
 .game-control-pad.selected {
     display: flex;
+}
+
+.game-control-pad-half {
+    padding: 5px;
+    flex: 1;
+}
+
+.game-control-pad-half-9x9 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 3px;
+}
+
+.game-control-pad-empty {
+
+}
+
+.game-control-pad-button {
+    color: #000000;
+    text-align: center;
+    text-shadow: 0px 0px 2px #9a9a9a;
+
+    background-color: #ffffff;
+    border: 2px solid #3b3b3b93;
+    padding: 5px;
+    border-radius: 15px;
+
+    cursor: pointer;
+    font-size: 25px;
+
+    transition: background-color 0.05s linear, color 0.05s linear;
+}
+
+.game-control-pad-button:active {
+    color: #ffffff;
+    background-color: #000000;
 }
