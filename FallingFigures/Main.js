@@ -34,6 +34,42 @@ export function selectBackground(path, instantly=false) {
     }
 }
 
+function fillSelecterSelect(selecter, index) {
+    selecter.
+}
+
+function fillSelecter(selecter, list, callback) {
+    selecter.replaceChildren();
+
+    let index = 0;
+    list.forEach(listElement => {
+        const local_index = index;
+        const element = document.createElement("div");
+        element.classList.add("menu-selecter-item");
+        element.textContent = listElement.title;
+        element.addEventListener("click", () => {
+            fillSelecterSelect(selecter, local_index);
+            callback(list[local_index]);
+        });
+        selecter.appendChild(element);
+        index++;
+    });
+}
+
+// --------------------------------------------
+
+const selecterBackground = document.getElementById("selecter-background");
+const selecterMusic = document.getElementById("selecter-music");
+
+const default_selected_background = 0;
+const default_selected_music = 0;
+
+fillSelecter(selecterBackground, BackgroundList.list, selectedElement => selectBackground(selectedElement.url));
+fillSelecter(selecterMusic, MusicList.list, selectedElement => selectMusic(selectedElement.url));
+
+fillSelecterSelect(selecterBackground, default_selected_background);
+fillSelecterSelect(selecterMusic, default_selected_music);
+
 const audio = new Audio();
 audio.loop = true;
 
@@ -46,10 +82,10 @@ export function selectMusic(path) {
     audio.play();
 }
 
-selectBackground(BackgroundList.list[0].url, true);
+selectBackground(BackgroundList.list[default_selected_background].url, true);
 
 document.addEventListener("click", () => {
     if (!musicStarted) {
-        selectMusic(MusicList.list[0].url);
+        selectMusic(MusicList.list[default_selected_music].url);
     }
 });
