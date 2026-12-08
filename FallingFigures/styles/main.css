@@ -33,4 +33,36 @@ img {
 
 body {
     background-color: #000000;
+    position: relative;
+    overflow: hidden;
+}
+
+.background {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.background-en {
+    opacity: 1;
+}
+
+.menu-main {
+    position: relative;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: min(400px, 80%);
+    height: min(600px, 80%);
+
+    background-color: #ffffff5b;
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
 }
