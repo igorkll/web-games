@@ -3,6 +3,7 @@ import * as Storage from './Storage.js';
 import * as Consts from './Consts.js';
 
 const game_zone = document.getElementById("game-zone");
+const game_control_pad = document.getElementById("game-control-pad");
 
 let game_size_x = null;
 let game_size_y = null;
@@ -13,6 +14,14 @@ export function stop() {
     game_size_x = null;
     game_size_y = null;
     game_array = null;
+}
+
+function updateGameArrayBlocks() {
+    if (!game_array) return;
+
+    document.querySelectorAll('.game-block').forEach(el => {
+        el.style.width = el.offsetHeight + 'px';
+    });
 }
 
 export function start() {
@@ -37,13 +46,24 @@ export function start() {
         }
     }
 
-    setTimeout(() => {
-        if (!game_array) return;
-
-        document.querySelectorAll('.game-block').forEach(el => {
-            el.style.width = el.offsetHeight + 'px';
-        });
-    }, 100);
+    setTimeout(updateGameArrayBlocks, 100);
 
     Main.selectScene("scene-game");
 }
+
+let old_control_pad_state = false;
+function enableControlPad(state) {
+    if (state == old_control_pad_state) return;
+    old_control_pad_state = state;
+
+    if (state) {
+        game_control_pad.classList.add("selected");
+    } else {
+        game_control_pad.classList.remove("selected");
+    }
+
+    updateGameArrayBlocks();
+}
+
+document.addEventListener("pointerdown", (e) => enableControlPad(e.pointerType === "touch"));
+document.addEventListener("pointermove", (e) => enableControlPad(e.pointerType === "touch"));
