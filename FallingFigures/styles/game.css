@@ -107,10 +107,10 @@
     cursor: pointer;
     font-size: 25px;
 
-    transition: background-color 0.05s linear, color 0.05s linear;
+    transition: background-color 0.1s linear, color 0.1s linear;
 }
 
 .game-control-pad-button:active {
-    color: #ffffff;
-    background-color: #000000;
+    color: #3e3e3e;
+    background-color: #919191;
 }

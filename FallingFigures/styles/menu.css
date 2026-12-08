@@ -100,7 +100,13 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    
+
+    transition: background-color 0.1s linear, color 0.1s linear;
+}
+
+.menu-any-button:active {
+    color: #3e3e3e;
+    background-color: #919191;
 }
 
 .menu-main-button {
@@ -118,6 +124,13 @@
     display: flex;
     justify-content: center;
     align-items: center;
+
+    transition: background-color 0.1s linear, color 0.1s linear;
+}
+
+.menu-main-button:active {
+    color: #3e3e3e;
+    background-color: #919191;
 }
 
 .menu-reset-button {
@@ -138,4 +151,11 @@
     display: flex;
     justify-content: center;
     align-items: center;
+
+    transition: background-color 0.1s linear, color 0.1s linear;
+}
+
+.menu-reset-button:active {
+    color: #3e3e3e;
+    background-color: #919191;
 }
