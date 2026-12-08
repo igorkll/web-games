@@ -32,6 +32,7 @@ img {
 body {
     background-color: #000000;
     position: relative;
+    color: #ffffff;
 }
 
 .background {
@@ -52,6 +53,10 @@ body {
     opacity: 1;
 }
 
+.background-low {
+    z-index: -2;
+}
+
 .menu-main {
     position: absolute;
     top: 50%;
@@ -66,4 +71,16 @@ body {
     border-radius: 30px;
 
     border: 2px solid #ffffff93;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 15px;
+    gap: 15px;
+}
+
+.menu-title {
+    text-align: center;
+    text-shadow: 0px 0px 2px #000000;
 }
