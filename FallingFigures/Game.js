@@ -2,18 +2,21 @@ import * as Main from './Main.js';
 import * as Storage from './Storage.js';
 import * as Consts from './Consts.js';
 
+const game_zone = document.getElementById("game-zone");
+
 let game_size_x = null;
 let game_size_y = null;
 let game_array = null;
 
 export function stop() {
-
+    game_zone.replaceChildren();
+    game_size_x = null;
+    game_size_y = null;
+    game_array = null;
 }
 
 export function start() {
-    const game_zone = document.getElementById("game-zone");
     game_zone.replaceChildren();
-
     game_array = [];
     
     const settings = Storage.getStorage();
@@ -30,8 +33,6 @@ export function start() {
             game_zone.appendChild(element);
         }
     }
-
-
 
     Main.selectScene("scene-game");
 }
