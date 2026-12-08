@@ -5,3 +5,6 @@ export const MENU_OPACITY_DELAY = 500;
 
 export const DEF_SIZE_X = 15;
 export const DEF_SIZE_Y = 30;
+
+export const DEF_SELECTED_BACKGROUND = 0;
+export const DEF_SELECTED_MUSIC = 0;

@@ -38,7 +38,6 @@
 
 .game-block {
     background-color: #ffffff95;
-    backdrop-filter: blur(10px);
     border-radius: 5px;
     border: 1px solid #8a8a8a93;
 }

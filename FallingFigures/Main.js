@@ -2,6 +2,7 @@ import * as BackgroundList from './backgrounds/BackgroundList.js';
 import * as MusicList from './music/MusicList.js';
 import * as Consts from './Consts.js';
 import * as Game from './Game.js';
+import * as Storage from './Storage.js';
 
 export function selectBackground(path, instantly=false) {
     const old_backgrounds = document.querySelectorAll(".background");
@@ -53,7 +54,7 @@ function fillSelecter(selecter, list, callback) {
         element.textContent = listElement.title;
         element.addEventListener("click", () => {
             fillSelecterSelect(selecter, local_index);
-            callback(list[local_index]);
+            callback(list[local_index], local_index);
         });
         selecter.appendChild(element);
         index++;
@@ -73,11 +74,25 @@ export function selectScene(id) {
 const selecterBackground = document.getElementById("selecter-background");
 const selecterMusic = document.getElementById("selecter-music");
 
-const default_selected_background = 0;
-const default_selected_music = 0;
+const _settings = Storage.getStorage();
+const default_selected_background = _settings.selected_background ?? Consts.DEF_SELECTED_BACKGROUND;
+const default_selected_music = _settings.selected_music ?? Consts.DEF_SELECTED_MUSIC;
 
-fillSelecter(selecterBackground, BackgroundList.list, selectedElement => selectBackground(selectedElement.url));
-fillSelecter(selecterMusic, MusicList.list, selectedElement => selectMusic(selectedElement.url));
+fillSelecter(selecterBackground, BackgroundList.list, (selectedElement, index) => {
+    const local_settings = Storage.getStorage();
+    local_settings.selected_background = index;
+    Storage.setStorage(local_settings);
+
+    selectBackground(selectedElement.url)
+});
+
+fillSelecter(selecterMusic, MusicList.list, (selectedElement, index) => {
+    const local_settings = Storage.getStorage();
+    local_settings.selected_music = index;
+    Storage.setStorage(local_settings);
+
+    selectMusic(selectedElement.url)
+});
 
 fillSelecterSelect(selecterBackground, default_selected_background);
 fillSelecterSelect(selecterMusic, default_selected_music);
