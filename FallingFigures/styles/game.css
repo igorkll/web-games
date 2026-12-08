@@ -27,10 +27,12 @@
 
 .game-zone {
     display: grid;
-    grid-template-columns: repeat(15, 1fr);
-    grid-template-rows: repeat(30, 1fr);
+    grid-template-columns: repeat(1, 1fr);
+    grid-template-rows: repeat(1, 1fr);
     gap: 5px;
     flex: 1;
+    justify-content: start;
+    align-content: start;
 }
 
 .game-block {

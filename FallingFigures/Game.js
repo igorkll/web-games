@@ -23,6 +23,9 @@ export function start() {
     game_size_x = settings.size_x ?? Consts.DEF_SIZE_X;
     game_size_y = settings.size_y ?? Consts.DEF_SIZE_Y;
 
+    game_zone.style.gridTemplateColumns = `repeat(${game_size_x}, 1fr)`;
+    game_zone.style.gridTemplateRows = `repeat(${game_size_y}, 1fr)`;
+
     for (let iy = 0; iy < game_size_y; iy++) {
         game_array[iy] = [];
         for (let ix = 0; ix < game_size_x; ix++) {
