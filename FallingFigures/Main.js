@@ -3,6 +3,7 @@ import * as MusicList from './music/MusicList.js';
 import * as Consts from './Consts.js';
 import * as Game from './Game.js';
 import * as Storage from './Storage.js';
+import * as Settings from './Settings.js';
 
 export function selectBackground(path, instantly=false) {
     const old_backgrounds = document.querySelectorAll(".background");
@@ -105,8 +106,13 @@ let musicStarted = false;
 export function selectMusic(path) {
     musicStarted = true;
     audio.src = path;
+    audio.volume = Settings.calcMusicVolume(Storage.getStorage());
     audio.load();
     audio.play();
+}
+
+export function setMusicVolume(volume) {
+    audio.volume = volume;
 }
 
 selectBackground(BackgroundList.list[default_selected_background].url, true);

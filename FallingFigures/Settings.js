@@ -1,6 +1,43 @@
 import * as Main from './Main.js';
+import * as Storage from './Storage.js';
+import * as Consts from './Consts.js';
 
+export function calcMusicVolume(storage) {
+    return (storage.master_volume ?? Consts.DEF_MASTER_VOLUME) * (storage.music_volume ?? Consts.DEF_MUSIC_VOLUME);
+}
 
+export function calcEffectsVolume(storage) {
+    return (storage.master_volume ?? Consts.DEF_MASTER_VOLUME) * (storage.effects_volume ?? Consts.DEF_EFFECTS_VOLUME);
+}
+
+function bindSliderToSetting(id, setting, callback=null) {
+    const _storage = Storage.getStorage();
+    const element = document.getElementById(id);
+    element.value = _storage[setting];
+    
+    element.addEventListener("input", (e) => {
+        const new_value = e.target.value;
+        const new_storage = Storage.getStorage();
+        new_storage[setting] = new_value;
+        if (callback) callback(new_storage);
+    });
+
+    element.addEventListener("change", (e) => {
+        const new_value = e.target.value;
+        const new_storage = Storage.getStorage();
+        new_storage[setting] = new_value;
+        Storage.setStorage(new_storage);
+        if (callback) callback(new_storage);
+    });
+}
+
+function updateMusicVolume(new_storage) {
+    Main.setMusicVolume(calcMusicVolume(new_storage));
+}
+
+bindSliderToSetting("volume-master", "master_volume", updateMusicVolume);
+bindSliderToSetting("volume-music", "music_volume", updateMusicVolume);
+bindSliderToSetting("volume-effects", "effects_volume");
 
 document.getElementById("goto-settings").addEventListener("click", () => {
     Main.selectScene("scene-settings");
