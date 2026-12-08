@@ -1,6 +1,7 @@
 import * as BackgroundList from './backgrounds/BackgroundList.js';
 import * as MusicList from './music/MusicList.js';
 import * as Consts from './Consts.js';
+import * as Game from './Game.js';
 
 export function selectBackground(path, instantly=false) {
     const old_backgrounds = document.querySelectorAll(".background");
@@ -59,6 +60,14 @@ function fillSelecter(selecter, list, callback) {
     });
 }
 
+export function selectScene(id) {
+    for (const child of document.body.children) {
+        child.classList.remove("selected");
+    }
+
+    document.getElementById(id).classList.add("selected");
+}
+
 // --------------------------------------------
 
 const selecterBackground = document.getElementById("selecter-background");
@@ -91,4 +100,8 @@ document.addEventListener("click", () => {
     if (!musicStarted) {
         selectMusic(MusicList.list[default_selected_music].url);
     }
+});
+
+document.getElementById("start-game").addEventListener("click", () => {
+    Game.start();
 });

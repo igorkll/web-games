@@ -7,6 +7,8 @@
     <title>Falling Figures</title>
 
     <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/menu.css">
+    <link rel="stylesheet" href="styles/game.css">
     <link rel="stylesheet" href="styles/slider.css">
     <link rel="stylesheet" href="styles/scroll.css">
     <link rel="stylesheet" href="developer_photo/developer_photo.css">
@@ -20,7 +22,7 @@
     <!-- <script type="module" src="developer_photo/developer_photo.js"></script> -->
     
 
-    <div class="menu-main selected">
+    <div class="menu-main selected" id="scene-main">
         <div class="menu-title">
             Falling Figures
         </div>
@@ -48,9 +50,13 @@
             </div>
         </div>
 
-        <div class="menu-start-button">
+        <div class="menu-start-button" id="start-game">
             Start game
         </div>
+    </div>
+
+    <div class="game-main" id="scene-game">
+
     </div>
 
     <script type="module" src="Main.js"></script>
