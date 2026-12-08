@@ -84,3 +84,21 @@ body {
     text-align: center;
     text-shadow: 0px 0px 2px #000000;
 }
+
+.menu-filler {
+    flex: 1;
+}
+
+.menu-start-button {
+    color: #000000;
+    text-align: center;
+    text-shadow: 0px 0px 2px #9a9a9a;
+
+    background-color: #ffffff;
+    border: 2px solid #3b3b3b93;
+    padding: 10px;
+    border-radius: 15px;
+
+    cursor: pointer;
+    
+}

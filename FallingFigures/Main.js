@@ -34,5 +34,4 @@ function selectBackground(path, instantly=false) {
 }
 
 selectBackground(BackgroundList.list[0].url, true);
-
 setTimeout(() => selectBackground(BackgroundList.list[1].url), 2000);
