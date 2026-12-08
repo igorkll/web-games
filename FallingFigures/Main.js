@@ -1,5 +1,5 @@
-import * as BackgroundList from 'backgrounds/BackgroundList.js';
-import * as Consts from 'Consts.js';
+import * as BackgroundList from './backgrounds/BackgroundList.js';
+import * as Consts from './Consts.js';
 
 function selectBackground(path) {
     const old_backgrounds = document.querySelectorAll("background");
@@ -10,6 +10,13 @@ function selectBackground(path) {
             old_background.remove();
         }, Consts.BACKGROUD_OPACITY_DELAY);
     });
+
+    const new_background = document.createElement("img");
+    new_background.classList.add("background");
+    new_background.classList.add("background-en");
+    new_background.src = path;
+
+    document.body.appendChild(new_background);
 }
 
-selectBackground(BackgroundList[0].url);
+selectBackground(BackgroundList.list[0].url);
