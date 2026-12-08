@@ -2,9 +2,13 @@ import * as Main from './Main.js';
 import * as Storage from './Storage.js';
 import * as Consts from './Consts.js';
 
-let game_size_x;
-let game_size_y;
-let game_array;
+let game_size_x = null;
+let game_size_y = null;
+let game_array = null;
+
+export function stop() {
+
+}
 
 export function start() {
     const game_zone = document.getElementById("game-zone");

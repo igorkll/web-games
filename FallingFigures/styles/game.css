@@ -4,12 +4,12 @@
     left: 50%;
     transform: translate(-50%, -50%);
 
-    width: min(400px, 90%);
-    height: min(600px, 90%);
+    width: min(600px, 90%);
+    height: min(1200px, 90%);
 
-    background-color: #ffffff5b;
-    backdrop-filter: blur(10px);
-    border-radius: 30px;
+    background-color: #ffffff2a;
+    backdrop-filter: blur(3px);
+    border-radius: 10px;
 
     border: 2px solid #ffffff93;
 
@@ -23,6 +23,20 @@
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.5s linear;
+}
+
+.game-zone {
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    grid-template-rows: repeat(30, 1fr);
+    gap: 5px;
+    flex: 1;
+}
+
+.game-block {
+    background-color: #ffffff95;
+    backdrop-filter: blur(10px);
+    border-radius: 5px;
 }
 
 .game-main.selected {
