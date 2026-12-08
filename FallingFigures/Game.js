@@ -37,5 +37,13 @@ export function start() {
         }
     }
 
+    setTimeout(() => {
+        if (!game_array) return;
+
+        document.querySelectorAll('.game-block').forEach(el => {
+            el.style.width = el.offsetHeight + 'px';
+        });
+    }, 100);
+
     Main.selectScene("scene-game");
 }

@@ -20,6 +20,20 @@
     transition: opacity 0.5s linear;
 }
 
+.game-zone-visual {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    flex: 1;
+
+    background-color: #ffffff2a;
+    backdrop-filter: blur(3px);
+    border-radius: 10px;
+    border: 2px solid #ffffff93;
+    padding: 15px;
+}
+
 .game-zone {
     display: grid;
     grid-template-columns: repeat(1, 1fr);
@@ -28,12 +42,7 @@
     flex: 1;
     justify-content: start;
     align-content: start;
-
-    background-color: #ffffff2a;
-    backdrop-filter: blur(3px);
-    border-radius: 10px;
-    border: 2px solid #ffffff93;
-    padding: 15px;
+    align-self: center;
 }
 
 .game-block {
