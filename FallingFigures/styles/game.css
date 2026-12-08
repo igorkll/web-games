@@ -40,6 +40,7 @@
     background-color: #ffffff95;
     backdrop-filter: blur(10px);
     border-radius: 5px;
+    border: 1px solid #8a8a8a93;
 }
 
 .game-main.selected {
@@ -56,10 +57,13 @@
     padding: 15px;
     gap: 15px;
 
-    border-radius: 15px;
+    border-radius: 10px;
     border: 2px solid #ffffff93;
 
-    height: 200px;
+    height: min(20%, 200px);
+
+    background-color: #ffffff2a;
+    backdrop-filter: blur(3px);
 }
 
 .game-control-pad.selected {
