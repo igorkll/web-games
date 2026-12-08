@@ -78,10 +78,25 @@ body {
     align-items: stretch;
     padding: 15px;
     gap: 15px;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+.menu-select {
+    opacity: 1;
+    transition: opacity 1s ease-in-out;
+    pointer-events: auto;
 }
 
 .menu-title {
     text-align: center;
+    text-shadow: 0px 0px 2px #000000;
+}
+
+.menu-subtitle {
+    font-size: 25px;
+    text-align: left;
     text-shadow: 0px 0px 2px #000000;
 }
 
