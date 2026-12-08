@@ -1,6 +1,9 @@
 *, *::after, *::before {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
+
+    user-select: none;
+    touch-action: none;
 }
 
 @font-face {
@@ -18,8 +21,6 @@ html, body {
     
     overflow: hidden !important;
     overscroll-behavior: none;
-    touch-action: none;
-    user-select: none;
 
     font-size: 30px;
     font-family: "Sevenish";
