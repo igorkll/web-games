@@ -1,5 +1,5 @@
 const show_after = 100;
-const hide_after = 3000;
+const hide_after = 5000;
 const hide_bg_after = 1000;
 const remove_after = 1000;
 
