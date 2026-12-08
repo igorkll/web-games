@@ -44,7 +44,7 @@ body {
 
     object-fit: cover;
     opacity: 0;
-    transition: opacity 1s ease-in-out;
+    transition: opacity 0.5s linear;
 
     z-index: -1;
 }
@@ -85,7 +85,7 @@ body {
 
 .menu-main.selected {
     opacity: 1;
-    transition: opacity 1s ease-in-out;
+    transition: opacity 0.5s linear;
     pointer-events: auto;
 }
 
@@ -120,10 +120,15 @@ body {
     align-items: center;
     flex: 1;
     cursor: pointer;
+    text-shadow: 0px 0px 2px #000000;
+
+    transition: background-color 0.15s linear, color 0.15s linear, text-shadow 0.15s linear;
 }
 
 .menu-selecter-item.selected {
+    text-shadow: 0px 0px 2px #707070;
     background-color: #ffffff;
+    color: #000000;
 }
 
 .menu-filler {

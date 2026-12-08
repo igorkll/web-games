@@ -35,7 +35,10 @@ export function selectBackground(path, instantly=false) {
 }
 
 function fillSelecterSelect(selecter, index) {
-    selecter.
+    for (const child of selecter.children) {
+        child.classList.remove("selected");
+    }
+    selecter.children[index].classList.add("selected");
 }
 
 function fillSelecter(selecter, list, callback) {
