@@ -49,6 +49,14 @@
     gap: 15px;
 }
 
+.menu-hor-cen-box {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+}
+
 .menu-selecter-item {
     background-color: #999999;
     border: 2px solid #3b3b3b93;
@@ -78,7 +86,6 @@
 
 .menu-any-button {
     color: #000000;
-    text-align: center;
     text-shadow: 0px 0px 2px #9a9a9a;
 
     background-color: #ffffff;
@@ -88,12 +95,16 @@
 
     cursor: pointer;
     font-size: 25px;
+
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     
 }
 
 .menu-main-button {
     color: #000000;
-    text-align: center;
     text-shadow: 0px 0px 2px #9a9a9a;
 
     background-color: #ffffff;
@@ -102,4 +113,29 @@
     border-radius: 15px;
 
     cursor: pointer;
+
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu-reset-button {
+    color: #000000;
+    text-shadow: 0px 0px 2px #9a9a9a;
+
+    background-color: #ffffff;
+    border: 2px solid #3b3b3b93;
+    padding: 2px;
+    border-radius: 5px;
+
+    width: 40px;
+    height: 40px;
+
+    cursor: pointer;
+
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
