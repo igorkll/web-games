@@ -142,7 +142,7 @@ function check_figure_collision(x, y, figure) {
                 const checkX = ix + x;
                 const checkY = iy + y;
 
-                let collide = true;
+                let collide = false;
                 if (checkX >= 0 && checkY >= 0 && checkX < Game.game_size_x && checkY < Game.game_size_y) {
                     collide = is_pixel(checkX, checkY);
                 }
@@ -254,7 +254,7 @@ export function start(default_period=1000, period_level_div=1.05) {
                 print_game_array();
             }
 
-            if (Game.game_buttons.action1 && !old_game_buttons.action1) {
+            if ((Game.game_buttons.action1 && !old_game_buttons.action1) || (Game.game_buttons.up && !old_game_buttons.up)) {
                 action_rotate_figure();
                 print_game_array();
             }
