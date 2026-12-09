@@ -16,11 +16,11 @@ function print_game_array() {
     for (let iy = 0; iy < figure_size; iy++) {
         for (let ix = 0; ix < figure_size; ix++) {
             if (current_game.figure[iy][ix]) {
-                console.log(Game.game_array[iy + current_game.figure_y]);
-                console.log(Game.game_array[iy + current_game.figure_y][ix + current_game.figure_x]);
-                console.log(current_game.figure[iy]);
-                console.log(current_game.figure[iy][ix]);
-                Game.game_array[iy + current_game.figure_y][ix + current_game.figure_x].style.backgroundColor = current_game.figure[iy][ix];
+                const tix = ix + current_game.figure_x;
+                const tiy = iy + current_game.figure_y;
+                if (tix >= 0 && tiy >= 0 && tix < Game.game_size_x && tiy < Game.game_size_y) {
+                    Game.game_array[tiy][tix].style.backgroundColor = current_game.figure[iy][ix];
+                }
             }
         }
     }
@@ -131,7 +131,7 @@ function get_figure_dimensions(figure) {
     }
 
     // offsetX, offsetY, sizeX, sizeY
-    return [minX, minY, maxX - minX, maxY - minY];
+    return [minX, minY, (maxX - minX) + 1, (maxY - minY) + 1];
 }
 
 export function start(default_period=1000, period_level_div=1.05) {
