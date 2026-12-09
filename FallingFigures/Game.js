@@ -1,20 +1,15 @@
 import * as Main from './Main.js';
 import * as Storage from './Storage.js';
 import * as Consts from './Consts.js';
+import * as FallingGame from './FallingGame.js';
 
 const game_zone = document.getElementById("game-zone");
 const game_control_pad = document.getElementById("game-control-pad");
 
-let game_size_x = null;
-let game_size_y = null;
-let game_array = null;
-
-export function stop() {
-    game_zone.replaceChildren();
-    game_size_x = null;
-    game_size_y = null;
-    game_array = null;
-}
+export let game_size_x = null;
+export let game_size_y = null;
+export let game_array = null;
+let game_stop_lambda = null;
 
 function updateGameArrayBlocks() {
     if (!game_array) return;
@@ -24,8 +19,32 @@ function updateGameArrayBlocks() {
     });
 }
 
-export function start() {
+function realStart() {
+    if (game_stop_lambda) return;
+    game_stop_lambda = FallingGame.start();
+}
+
+function realStop() {
+    if (!game_stop_lambda) return;
+    game_stop_lambda();
+    game_stop_lambda = null;
+}
+
+function rawStop() {
+    realStop();
     game_zone.replaceChildren();
+    game_size_x = null;
+    game_size_y = null;
+    game_array = null;
+}
+
+export function stop() {
+    rawStop();
+    Main.selectScene("scene-main");
+}
+
+export function start() {
+    rawStop();
     game_array = [];
     
     const settings = Storage.getStorage();
@@ -48,6 +67,7 @@ export function start() {
 
     setTimeout(updateGameArrayBlocks, 100);
 
+    realStart();
     Main.selectScene("scene-game");
 }
 
