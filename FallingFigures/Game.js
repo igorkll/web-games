@@ -101,13 +101,32 @@ document.addEventListener("pointermove", (e) => enableControlPad(e.pointerType =
 
 function bindGuiButton(id, key) {
     const el = document.getElementById(id);
-    el.addEventListener("pointerdown", () => game_buttons[key] = true);
-    el.addEventListener("pointerup", () => game_buttons[key] = false);
+    
+    el.addEventListener("pointerdown", () => {
+        game_buttons[key] = true;
+        if (game_funcs_tbl) game_funcs_tbl.control_update();
+    });
+
+    el.addEventListener("pointerup", () => {
+        game_buttons[key] = false;
+        if (game_funcs_tbl) game_funcs_tbl.control_update();
+    });
 }
 
 function bindKeyboardButton(keycode, key) {
-    document.addEventListener('keydown', (event) => {if (event.code === keycode) game_buttons[key] = true;});
-    document.addEventListener('keyup', (event) => {if (event.code === keycode) game_buttons[key] = false;});
+    document.addEventListener('keydown', (event) => {
+        if (event.code === keycode) {
+            game_buttons[key] = true;
+            if (game_funcs_tbl) game_funcs_tbl.control_update();
+        }
+    });
+
+    document.addEventListener('keyup', (event) => {
+        if (event.code === keycode) {
+            game_buttons[key] = false;
+            if (game_funcs_tbl) game_funcs_tbl.control_update();
+        }
+    });
 }
 
 bindGuiButton("gui-key-up", "up");
