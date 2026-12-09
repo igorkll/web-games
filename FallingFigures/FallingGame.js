@@ -159,6 +159,7 @@ function check_figure_collision(x, y, figure) {
 
 function weld_figure(reselect_figure_cb) {
     
+    reselect_figure_cb();
 }
 
 function fall_figure(reselect_figure_cb) {
@@ -239,7 +240,7 @@ export function start(default_period=1000, period_level_div=1.05) {
 
             if (Game.game_buttons.down != old_game_buttons.down) {
                 if (Game.game_buttons.down) {
-                    change_timer_period(current_period / 4);
+                    change_timer_period(current_period / 10);
                     timer_cb();
                 } else {
                     change_timer_period(current_period);
