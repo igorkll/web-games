@@ -96,7 +96,6 @@
 
 .game-control-pad-button {
     color: #000000;
-    text-align: center;
     text-shadow: 0px 0px 2px #9a9a9a;
 
     background-color: #ffffff;
@@ -107,7 +106,15 @@
     cursor: pointer;
     font-size: 25px;
 
+    min-width: 0;
+    min-height: 0;
+
     transition: background-color 0.1s linear, color 0.1s linear;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
 }
 
 .game-control-pad-button:active {

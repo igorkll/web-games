@@ -27,13 +27,14 @@ export function start(default_period=1000, period_level_div=1.05) {
     }
 
     timer_cb = () => {
-        set_pixel(1, 1, "#FF0000");
-        set_pixel(2, 2, "#00ff00");
+        
     };
 
     timerId = setInterval(timer_cb, current_period);
 
-    return () => {
-        clearInterval(timerId);
+    return {
+        close: () => {
+            clearInterval(timerId);
+        }
     };
 }
