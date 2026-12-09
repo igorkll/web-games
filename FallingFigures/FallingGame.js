@@ -118,22 +118,25 @@ export function start(default_period=1000, period_level_div=1.05) {
             current_game = null;
         },
         control_update: () => {
+            if (!old_game_buttons) old_game_buttons = {...Game.game_buttons};
+
             if (Game.game_buttons.down) {
                 change_timer_period(current_period / 2);
             } else {
                 change_timer_period(current_period);
             }
 
-            if (Game.game_buttons.left && old_game_buttons.left) {
+            if (Game.game_buttons.left && !old_game_buttons.left) {
                 
             }
 
-            if (Game.game_buttons.right && old_game_buttons.right) {
+            if (Game.game_buttons.right && !old_game_buttons.right) {
                 
             }
 
-            if (Game.game_buttons.action1 && old_game_buttons.action1) {
+            if (Game.game_buttons.action1 && !old_game_buttons.action1) {
                 current_game.figure = rotate_figure(current_game.figure);
+                console.log(current_game.figure);
             }
             
             old_game_buttons = {...Game.game_buttons};
