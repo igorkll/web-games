@@ -11,6 +11,15 @@ function print_game_array() {
             Game.game_array[iy][ix].style.backgroundColor = current_game.raw_game_array[iy][ix];
         }
     }
+
+    const figure_size = current_game.figure.length;
+    for (let iy = 0; iy < figure_size; iy++) {
+        for (let ix = 0; ix < figure_size; ix++) {
+            if (current_game.figure[iy][ix]) {
+                Game.game_array[iy + current_game.figure_y][ix + current_game.figure_x].style.backgroundColor = current_game.figure[iy][ix];
+            }
+        }
+    }
 }
 
 function set_pixel(x, y, color) {
@@ -75,6 +84,29 @@ function select_figure() {
     return figures_set[Utils.randomInt(0, figures_set.length - 1)];
 }
 
+function select_color() {
+    const colors_set = ConstData.colors_1;
+    const index = Utils.randomInt(0, (colors_set.length / 2) - 1) * 2;
+    return [colors_set[index], colors_set[index+1]];
+}
+
+function random_paint_figure(figure) {
+    const colors = select_color();
+    const figure_size = figure.length;
+    const cloned_figure = structuredClone(figure);
+
+    for (let iy = 0; iy < figure_size; iy++) {
+        for (let ix = 0; ix < figure_size; ix++) {
+            if (figure[iy][ix]) {
+                const color_index = (ix + iy) % 2;
+                cloned_figure[iy][ix] = colors[color_index];
+            }
+        }
+    }
+
+    return cloned_figure;
+}
+
 export function start(default_period=1000, period_level_div=1.05) {
     current_game = {};
 
@@ -85,8 +117,14 @@ export function start(default_period=1000, period_level_div=1.05) {
             current_game.raw_game_array[iy][ix] = "";
         }
     }
+    
+    const reselect_figure = () => {
+        current_game.figure_x = 0;
+        current_game.figure_y = 0;
+        current_game.figure = random_paint_figure(select_figure());
+    };
 
-    current_game.figure = select_figure();
+    reselect_figure();
 
     let current_period = default_period;
     let timerId = null;
@@ -136,6 +174,7 @@ export function start(default_period=1000, period_level_div=1.05) {
 
             if (Game.game_buttons.action1 && !old_game_buttons.action1) {
                 current_game.figure = rotate_figure(current_game.figure);
+                print_game_array();
                 console.log(current_game.figure);
             }
             

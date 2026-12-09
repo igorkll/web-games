@@ -1,4 +1,4 @@
-export const colors = [
+export const colors_1 = [
     "#FD3E3E",
     "#AE0000",
 
