@@ -145,6 +145,8 @@ function check_figure_collision(x, y, figure) {
                 let collide = false;
                 if (checkX >= 0 && checkY >= 0 && checkX < Game.game_size_x && checkY < Game.game_size_y) {
                     collide = is_pixel(checkX, checkY);
+                } else if (checkY >= Game.game_size_y || checkX < 0 || checkX >= Game.game_size_x) {
+                    collide = true;
                 }
 
                 if (collide) return true;
