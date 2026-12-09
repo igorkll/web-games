@@ -1,18 +1,24 @@
 import * as Consts from './Consts.js';
+import * as ConstData from './ConstData.js';
 import * as Game from './Game.js';
+import * as Utils from './Utils.js';
 
-function set_pixel(x, y, color) {
-    const element = Game.game_array[y][x];
-    if (color) {
-        element.style.backgroundColor = color;
-    } else {
-        element.style.backgroundColor = "";
+let current_game = null;
+
+function print_game_array() {
+    for (let iy = 0; iy < Game.game_size_y; iy++) {
+        for (let ix = 0; ix < Game.game_size_x; ix++) {
+            Game.game_array[iy][ix].style.backgroundColor = current_game.raw_game_array[iy][ix];
+        }
     }
 }
 
+function set_pixel(x, y, color) {
+    current_game.raw_game_array[y][x] = color ?? "";
+}
+
 function get_pixel(x, y) {
-    const element = Game.game_array[y][x];
-    return element.style.backgroundColor;
+    return current_game.raw_game_array[y][x];
 }
 
 function is_pixel(x, y) {
@@ -64,7 +70,24 @@ function burn_line_check() {
     return false;
 }
 
+function select_figure() {
+    const figures_set = ConstData.figures_4;
+    return figures_set[Utils.randomInt(0, figures_set.length - 1)];
+}
+
 export function start(default_period=1000, period_level_div=1.05) {
+    current_game = {};
+
+    current_game.raw_game_array = [];
+    for (let iy = 0; iy < Game.game_size_y; iy++) {
+        current_game.raw_game_array[iy] = [];
+        for (let ix = 0; ix < Game.game_size_x; ix++) {
+            current_game.raw_game_array[iy][ix] = "";
+        }
+    }
+
+    current_game.figure = select_figure();
+
     let current_period = default_period;
     let timerId = null;
 
@@ -83,7 +106,7 @@ export function start(default_period=1000, period_level_div=1.05) {
     timer_cb = () => {
         if (burn_line_check()) div_timer_period();
 
-        
+        print_game_array();
     };
 
     timerId = setInterval(timer_cb, current_period);
@@ -92,6 +115,7 @@ export function start(default_period=1000, period_level_div=1.05) {
     return {
         close: () => {
             clearInterval(timerId);
+            current_game = null;
         },
         control_update: () => {
             if (Game.game_buttons.down) {
@@ -102,6 +126,14 @@ export function start(default_period=1000, period_level_div=1.05) {
 
             if (Game.game_buttons.left && old_game_buttons.left) {
                 
+            }
+
+            if (Game.game_buttons.right && old_game_buttons.right) {
+                
+            }
+
+            if (Game.game_buttons.action1 && old_game_buttons.action1) {
+                current_game.figure = rotate_figure(current_game.figure);
             }
             
             old_game_buttons = {...Game.game_buttons};
