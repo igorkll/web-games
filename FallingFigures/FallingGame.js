@@ -158,6 +158,15 @@ function check_figure_collision(x, y, figure) {
 }
 
 function weld_figure(reselect_figure_cb) {
+    const figure = current_game.figure;
+    const figure_size = figure.length;
+    for (let iy = 0; iy < figure_size; iy++) {
+        for (let ix = 0; ix < figure_size; ix++) {
+            if (figure[iy][ix]) {
+                set_pixel(current_game.figure_x + ix, current_game.figure_y + iy, figure[iy][ix]);
+            }
+        }
+    }
     
     reselect_figure_cb();
 }
