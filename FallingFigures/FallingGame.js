@@ -134,6 +134,50 @@ function get_figure_dimensions(figure) {
     return [minX, minY, (maxX - minX) + 1, (maxY - minY) + 1];
 }
 
+function check_figure_collision(x, y, figure) {
+    const figure_size = figure.length;
+    for (let iy = 0; iy < figure_size; iy++) {
+        for (let ix = 0; ix < figure_size; ix++) {
+            if (figure[iy][ix]) {
+                const checkX = ix + x;
+                const checkY = iy + y;
+
+                let collide = true;
+                if (checkX >= 0 && checkY >= 0 && checkX < Game.game_size_x && checkY < Game.game_size_y) {
+                    collide = is_pixel(checkX, checkY);
+                }
+
+                if (collide) return true;
+            }
+        }
+    }
+
+    return false;
+}
+
+function weld_figure(reselect_figure_cb) {
+    
+}
+
+function fall_figure(reselect_figure_cb) {
+    if (check_figure_collision(current_game.figure_x, current_game.figure_y + 1, current_game.figure)) {
+        weld_figure(reselect_figure_cb);
+    } else {
+        current_game.figure_y++;
+    }
+}
+
+function action_rotate_figure() {
+    let rotated_figure = rotate_figure(current_game.figure);
+    if (!check_figure_collision(current_game.figure_x, current_game.figure_y, rotated_figure)) {
+        current_game.figure = rotated_figure;
+    }
+}
+
+function action_offset_figure(offsetX) {
+    if (!check_figure_collision(current_game.figure_x + offsetX, current_game.figure_y, current_game.figure)) current_game.figure_x += offsetX;
+}
+
 export function start(default_period=1000, period_level_div=1.05) {
     current_game = {};
 
@@ -150,13 +194,9 @@ export function start(default_period=1000, period_level_div=1.05) {
         let figure = rotate_figure(random_paint_figure(select_figure()), rotate);
         let dimensions = get_figure_dimensions(figure);
 
-        console.log(dimensions);
-
         current_game.figure_x = Utils.randomInt(0, Game.game_size_x - dimensions[2]) - dimensions[0];
         current_game.figure_y = 1 - dimensions[1] - dimensions[3];
         current_game.figure = figure;
-
-        console.log(current_game.figure_x, current_game.figure_y);
     };
 
     reselect_figure();
@@ -179,6 +219,8 @@ export function start(default_period=1000, period_level_div=1.05) {
     timer_cb = () => {
         if (burn_line_check()) div_timer_period();
 
+        fall_figure(reselect_figure);
+
         print_game_array();
     };
 
@@ -193,24 +235,28 @@ export function start(default_period=1000, period_level_div=1.05) {
         control_update: () => {
             if (!old_game_buttons) old_game_buttons = {...Game.game_buttons};
 
-            if (Game.game_buttons.down) {
-                change_timer_period(current_period / 2);
-            } else {
-                change_timer_period(current_period);
+            if (Game.game_buttons.down != old_game_buttons.down) {
+                if (Game.game_buttons.down) {
+                    change_timer_period(current_period / 4);
+                    timer_cb();
+                } else {
+                    change_timer_period(current_period);
+                }
             }
 
             if (Game.game_buttons.left && !old_game_buttons.left) {
-                
+                action_offset_figure(-1);
+                print_game_array();
             }
 
             if (Game.game_buttons.right && !old_game_buttons.right) {
-                
+                action_offset_figure(1);
+                print_game_array();
             }
 
             if (Game.game_buttons.action1 && !old_game_buttons.action1) {
-                current_game.figure = rotate_figure(current_game.figure);
+                action_rotate_figure();
                 print_game_array();
-                console.log(current_game.figure);
             }
             
             old_game_buttons = {...Game.game_buttons};
