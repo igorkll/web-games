@@ -46,9 +46,9 @@
 }
 
 .game-block {
-    background-color: #ffffff95;
+    background-color: #ffffff59;
     border-radius: 5px;
-    border: 1px solid #8a8a8a93;
+    border: 2px solid #8a8a8a93;
 }
 
 .game-main.selected {

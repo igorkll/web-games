@@ -1,24 +1,24 @@
 export const colors_1 = [
     "#FD3E3E",
-    "#AE0000",
+    "#d80000",
 
     "#FF853A",
-    "#B56300",
+    "#d87700",
 
     "#FBE83A",
     "#BAA700",
 
     "#5DFF40",
-    "#0EAA00",
+    "#11c700",
 
     "#40DCFF",
-    "#00A8B0",
+    "#00bfc9",
 
     "#4053FF",
-    "#0000A2",
+    "#0000c7",
 
     "#FF42EF",
-    "#A7008E"
+    "#c400a7"
 ];
 
 export const figures_4 = [
