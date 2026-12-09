@@ -6,3 +6,7 @@ export function randomInt(min, max) {
 export function randomFloat(min, max) {
     return Math.random() * (max - min) + min;
 }
+
+export function volumeNormalize(volume) {
+    return Math.pow(volume, 2);
+}
