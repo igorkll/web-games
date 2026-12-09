@@ -16,6 +16,10 @@ function print_game_array() {
     for (let iy = 0; iy < figure_size; iy++) {
         for (let ix = 0; ix < figure_size; ix++) {
             if (current_game.figure[iy][ix]) {
+                console.log(Game.game_array[iy + current_game.figure_y]);
+                console.log(Game.game_array[iy + current_game.figure_y][ix + current_game.figure_x]);
+                console.log(current_game.figure[iy]);
+                console.log(current_game.figure[iy][ix]);
                 Game.game_array[iy + current_game.figure_y][ix + current_game.figure_x].style.backgroundColor = current_game.figure[iy][ix];
             }
         }
@@ -107,6 +111,29 @@ function random_paint_figure(figure) {
     return cloned_figure;
 }
 
+function get_figure_dimensions(figure) {
+    const figure_size = figure.length;
+    
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+
+    for (let iy = 0; iy < figure_size; iy++) {
+        for (let ix = 0; ix < figure_size; ix++) {
+            if (figure[iy][ix]) {
+                if (ix < minX) minX = ix;
+                if (iy < minY) minY = iy;
+                if (ix > maxX) maxX = ix;
+                if (iy > maxY) maxY = iy;
+            }
+        }
+    }
+
+    // offsetX, offsetY, sizeX, sizeY
+    return [minX, minY, maxX - minX, maxY - minY];
+}
+
 export function start(default_period=1000, period_level_div=1.05) {
     current_game = {};
 
@@ -119,9 +146,17 @@ export function start(default_period=1000, period_level_div=1.05) {
     }
     
     const reselect_figure = () => {
-        current_game.figure_x = 0;
-        current_game.figure_y = 0;
-        current_game.figure = random_paint_figure(select_figure());
+        let rotate = Utils.randomInt(0, 3);
+        let figure = rotate_figure(random_paint_figure(select_figure()), rotate);
+        let dimensions = get_figure_dimensions(figure);
+
+        console.log(dimensions);
+
+        current_game.figure_x = Utils.randomInt(0, Game.game_size_x - dimensions[2]) - dimensions[0];
+        current_game.figure_y = 1 - dimensions[1] - dimensions[3];
+        current_game.figure = figure;
+
+        console.log(current_game.figure_x, current_game.figure_y);
     };
 
     reselect_figure();
