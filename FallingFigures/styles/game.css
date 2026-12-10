@@ -142,30 +142,8 @@
 }
 
 .game-modal {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-
-    background-color: #ffffff5b;
-    backdrop-filter: blur(10px);
-    border-radius: 30px;
-
-    border: 2px solid #ffffff93;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: stretch;
-    padding: 15px;
-    gap: 15px;
-
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.5s linear;
-
-    overflow: auto;
-    clip-path: inset(0 round 30px);
+    width: min(400px, 90%);
+    height: min(200px, 90%);
 }
 
 .game-modal.selected {

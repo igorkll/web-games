@@ -106,7 +106,7 @@ const game_over = document.getElementById("game-over");
 
 export function gameover() {
     game_over.classList.add("selected");
-    rawStop();
+    realStop();
 }
 
 document.getElementById("gameover-goto-menu").addEventListener("click", () => {
