@@ -165,7 +165,7 @@ document.getElementById("pause-game").addEventListener("click", () => {
 document.getElementById("open-exit-modal").addEventListener("click", () => {
     game_exit_modal.classList.add("selected");
     game_modal_bg.classList.add("selected");
-    
+
     pause();
 });
 
