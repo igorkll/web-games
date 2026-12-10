@@ -105,6 +105,7 @@ function enableControlPad(state) {
     updateGameArrayBlocks();
 }
 
+const game_modal_bg = document.getElementById("game-modal-bg");
 const game_over = document.getElementById("game-over");
 
 function update_score_show() {
@@ -119,6 +120,7 @@ export function addScore(add) {
 }
 
 export function gameover() {
+    game_modal_bg.classList.add("selected");
     game_over.classList.add("selected");
     realStop();
 }

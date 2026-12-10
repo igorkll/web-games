@@ -144,9 +144,30 @@
 .game-modal {
     width: min(400px, 85%);
     height: min(300px, 85%);
+    z-index: 5;
 }
 
 .game-modal.selected {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.game-modal-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background-color: #0000005f;
+    backdrop-filter: blur(8px);
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s linear;
+}
+
+.game-modal-bg.selected {
     opacity: 1;
     pointer-events: auto;
 }
