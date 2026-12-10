@@ -142,8 +142,8 @@
 }
 
 .game-modal {
-    width: min(400px, 90%);
-    height: min(200px, 90%);
+    width: min(400px, 85%);
+    height: min(300px, 85%);
 }
 
 .game-modal.selected {

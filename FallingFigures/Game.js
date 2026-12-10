@@ -10,6 +10,7 @@ export let game_size_x = null;
 export let game_size_y = null;
 export let game_array = null;
 let game_funcs_tbl = null;
+let game_score = 0;
 
 export const game_buttons = {
     up: false,
@@ -53,6 +54,7 @@ function rawStop() {
     game_size_x = null;
     game_size_y = null;
     game_array = null;
+    game_score = 0;
 }
 
 export function stop() {
@@ -62,6 +64,7 @@ export function stop() {
 
 export function start() {
     rawStop();
+    update_score_show();
     game_array = [];
     
     const settings = Storage.getStorage();
@@ -104,14 +107,23 @@ function enableControlPad(state) {
 
 const game_over = document.getElementById("game-over");
 
+function update_score_show() {
+    document.querySelectorAll(".score-show").forEach(el => {
+        el.textContent = game_score;
+    });
+}
+
+export function addScore(add) {
+    game_score += add;
+    update_score_show();
+}
+
 export function gameover() {
     game_over.classList.add("selected");
     realStop();
 }
 
-document.getElementById("gameover-goto-menu").addEventListener("click", () => {
-    Main.selectScene("scene-main");
-});
+document.getElementById("gameover-goto-menu").addEventListener("click", stop);
 
 document.addEventListener("pointerdown", (e) => enableControlPad(e.pointerType === "touch"));
 document.addEventListener("pointermove", (e) => enableControlPad(e.pointerType === "touch"));
