@@ -258,6 +258,9 @@ export function start(default_period=1000, period_level_div=1.05) {
         }
 
         fall_figure(reselect_figure);
+        if (Game.game_buttons.down) {
+            Effects.playSound("click");
+        }
 
         print_game_array();
     };
@@ -265,6 +268,8 @@ export function start(default_period=1000, period_level_div=1.05) {
     timerId = setInterval(timer_cb, current_period);
 
     let old_game_buttons = null;
+    let left_press_ms = -1;
+    let right_press_ms = -1;
     return {
         close: () => {
             clearInterval(timerId);
@@ -272,6 +277,8 @@ export function start(default_period=1000, period_level_div=1.05) {
         },
         control_update: () => {
             if (!old_game_buttons) old_game_buttons = {...Game.game_buttons};
+
+            const uptime_ms = performance.now();
 
             if (Game.game_buttons.down != old_game_buttons.down) {
                 if (Game.game_buttons.down) {
@@ -282,7 +289,10 @@ export function start(default_period=1000, period_level_div=1.05) {
                 }
             }
 
-            if (Game.game_buttons.left && !old_game_buttons.left) {
+            if (!Game.game_buttons.left) left_press_ms = -1;
+            if ((Game.game_buttons.left && !old_game_buttons.left) || (left_press_ms >= 0 && uptime_ms - left_press_ms >= Consts.AUTOPRESS_PERIOD_MS)) {
+                left_press_ms = uptime_ms;
+
                 if (action_offset_figure(-1)) {
                     Effects.playSound("click");
                     print_game_array();
@@ -291,7 +301,10 @@ export function start(default_period=1000, period_level_div=1.05) {
                 }
             }
 
-            if (Game.game_buttons.right && !old_game_buttons.right) {
+            if (!Game.game_buttons.right) right_press_ms = -1;
+            if ((Game.game_buttons.right && !old_game_buttons.right) || (right_press_ms >= 0 && uptime_ms - right_press_ms >= Consts.AUTOPRESS_PERIOD_MS)) {
+                right_press_ms = uptime_ms;
+
                 if (action_offset_figure(1)) {
                     Effects.playSound("click");
                     print_game_array();

@@ -37,8 +37,14 @@ function realStart() {
 
 function realStop() {
     if (!game_funcs_tbl) return;
+    clearInterval(game_funcs_tbl.interval_id)
     game_funcs_tbl.close();
     game_funcs_tbl = null;
+}
+
+function gameInterval() {
+    if (!game_funcs_tbl) return;
+    game_funcs_tbl.control_update();
 }
 
 function rawStop() {
@@ -77,8 +83,8 @@ export function start() {
     }
 
     setTimeout(updateGameArrayBlocks, 100);
-
     realStart();
+    game_funcs_tbl.interval_id = setInterval(gameInterval, 10);
     Main.selectScene("scene-game");
 }
 
@@ -122,14 +128,14 @@ function bindGuiButton(id, key) {
 
 function bindKeyboardButton(keycode, key) {
     document.addEventListener('keydown', (event) => {
-        if (event.code === keycode) {
+        if (event.code === keycode && !game_buttons[key]) {
             game_buttons[key] = true;
             if (game_funcs_tbl) game_funcs_tbl.control_update();
         }
     });
 
     document.addEventListener('keyup', (event) => {
-        if (event.code === keycode) {
+        if (event.code === keycode && game_buttons[key]) {
             game_buttons[key] = false;
             if (game_funcs_tbl) game_funcs_tbl.control_update();
         }
