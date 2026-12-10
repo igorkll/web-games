@@ -25,6 +25,17 @@ function print_game_array() {
             }
         }
     }
+
+    for (let iy = 0; iy < Game.game_size_y; iy++) {
+        for (let ix = 0; ix < Game.game_size_x; ix++) {
+            const el = Game.game_array[iy][ix];
+            if (el.style.backgroundColor == "") {
+                el.classList.remove("game-block-used");
+            } else {
+                el.classList.add("game-block-used");
+            }
+        }
+    }
 }
 
 function set_pixel(x, y, color) {
