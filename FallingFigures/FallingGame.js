@@ -2,6 +2,7 @@ import * as Consts from './Consts.js';
 import * as ConstData from './ConstData.js';
 import * as Game from './Game.js';
 import * as Utils from './Utils.js';
+import * as Effects from './Effects.js';
 
 let current_game = null;
 
@@ -233,7 +234,10 @@ export function start(default_period=1000, period_level_div=1.05) {
     };
 
     timer_cb = () => {
-        if (burn_line_check()) div_timer_period();
+        if (burn_line_check()) {
+            Effects.playSound("line_burn");
+            div_timer_period();
+        }
 
         fall_figure(reselect_figure);
 
@@ -271,6 +275,7 @@ export function start(default_period=1000, period_level_div=1.05) {
             }
 
             if ((Game.game_buttons.action1 && !old_game_buttons.action1) || (Game.game_buttons.up && !old_game_buttons.up)) {
+                Effects.playSound("rotate");
                 action_rotate_figure();
                 print_game_array();
             }

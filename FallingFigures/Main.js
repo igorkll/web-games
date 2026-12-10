@@ -132,8 +132,6 @@ document.getElementById("start-game").addEventListener("click", () => {
     if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen();
     }
-
-    Effects.playSound("gameover");
     
     Game.start();
 });
