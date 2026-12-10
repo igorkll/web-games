@@ -103,6 +103,9 @@ function select_figure() {
 function select_color() {
     const colors_set = ConstData.colors_1;
     const index = Utils.randomInt(0, (colors_set.length / 2) - 1) * 2;
+    if (Utils.randomInt(0, 1) == 0) {
+        return [colors_set[index+1], colors_set[index]];
+    }
     return [colors_set[index], colors_set[index+1]];
 }
 
@@ -169,13 +172,23 @@ function check_figure_collision(x, y, figure) {
     return false;
 }
 
+function gameover() {
+    Effects.playSound("gameover");
+    Game.gameover();
+}
+
 function weld_figure(reselect_figure_cb) {
     const figure = current_game.figure;
     const figure_size = figure.length;
     for (let iy = 0; iy < figure_size; iy++) {
         for (let ix = 0; ix < figure_size; ix++) {
             if (figure[iy][ix]) {
-                set_pixel(current_game.figure_x + ix, current_game.figure_y + iy, figure[iy][ix]);
+                const tiy = current_game.figure_y + iy;
+                if (tiy < 0) {
+                    gameover();
+                    return;
+                }
+                set_pixel(current_game.figure_x + ix, tiy, figure[iy][ix]);
             }
         }
     }

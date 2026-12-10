@@ -102,6 +102,17 @@ function enableControlPad(state) {
     updateGameArrayBlocks();
 }
 
+const game_over = document.getElementById("game-over");
+
+export function gameover() {
+    game_over.classList.add("selected");
+    rawStop();
+}
+
+document.getElementById("gameover-goto-menu").addEventListener("click", () => {
+    Main.selectScene("scene-main");
+});
+
 document.addEventListener("pointerdown", (e) => enableControlPad(e.pointerType === "touch"));
 document.addEventListener("pointermove", (e) => enableControlPad(e.pointerType === "touch"));
 
