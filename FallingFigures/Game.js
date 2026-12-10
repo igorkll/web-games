@@ -91,6 +91,24 @@ export function start() {
     Main.selectScene("scene-game");
 }
 
+export function pause() {
+    if (!game_funcs_tbl) return;
+    if (game_funcs_tbl.pause_flag) return;
+    game_funcs_tbl.pause_flag = true;
+
+    clearInterval(game_funcs_tbl.interval_id);
+    game_funcs_tbl.pause();
+}
+
+export function unpause() {
+    if (!game_funcs_tbl) return;
+    if (!game_funcs_tbl.pause_flag) return;
+    game_funcs_tbl.pause_flag = false;
+
+    game_funcs_tbl.interval_id = setInterval(gameInterval, 10);
+    game_funcs_tbl.unpause();
+}
+
 let old_control_pad_state = false;
 function enableControlPad(state) {
     if (state == old_control_pad_state) return;
@@ -125,7 +143,9 @@ export function gameover() {
     realStop();
 }
 
-document.getElementById("gameover-goto-menu").addEventListener("click", stop);
+document.querySelectorAll(".goto-menu").forEach(el => el.addEventListener("click", stop));
+document.querySelectorAll(".pause-continue").forEach(el => el.addEventListener("click", unpause));
+document.getElementById("pause-game").addEventListener("click", pause);
 
 document.addEventListener("pointerdown", (e) => enableControlPad(e.pointerType === "touch"));
 document.addEventListener("pointermove", (e) => enableControlPad(e.pointerType === "touch"));
@@ -136,14 +156,14 @@ function bindGuiButton(id, key) {
     el.addEventListener("pointerdown", () => {
         if (!game_buttons[key]) {
             game_buttons[key] = true;
-            if (game_funcs_tbl) game_funcs_tbl.control_update();
+            if (game_funcs_tbl && !game_funcs_tbl.pause_flag) game_funcs_tbl.control_update();
         }
     });
 
     const pointerup_cb = () => {
         if (game_buttons[key]) {
             game_buttons[key] = false;
-            if (game_funcs_tbl) game_funcs_tbl.control_update();
+            if (game_funcs_tbl && !game_funcs_tbl.pause_flag) game_funcs_tbl.control_update();
         }
     }
 
@@ -155,14 +175,14 @@ function bindKeyboardButton(keycode, key) {
     document.addEventListener('keydown', (event) => {
         if (event.code === keycode && !game_buttons[key]) {
             game_buttons[key] = true;
-            if (game_funcs_tbl) game_funcs_tbl.control_update();
+            if (game_funcs_tbl && !game_funcs_tbl.pause_flag) game_funcs_tbl.control_update();
         }
     });
 
     document.addEventListener('keyup', (event) => {
         if (event.code === keycode && game_buttons[key]) {
             game_buttons[key] = false;
-            if (game_funcs_tbl) game_funcs_tbl.control_update();
+            if (game_funcs_tbl && !game_funcs_tbl.pause_flag) game_funcs_tbl.control_update();
         }
     });
 }
