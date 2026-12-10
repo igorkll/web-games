@@ -74,6 +74,8 @@ function burn_line(burn_index) {
     for (let ix = 0; ix < Game.game_size_x; ix++) {
         set_pixel(ix, 0, null);
     }
+
+    Game.addScore(1);
 }
 
 function burn_line_check() {
