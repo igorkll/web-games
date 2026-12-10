@@ -269,7 +269,9 @@ export function start(default_period=1000, period_level_div=1.05) {
 
     let old_game_buttons = null;
     let left_press_ms = -1;
+    let first_left_press_ms = -1;
     let right_press_ms = -1;
+    let first_right_press_ms = -1;
     return {
         close: () => {
             clearInterval(timerId);
@@ -289,8 +291,12 @@ export function start(default_period=1000, period_level_div=1.05) {
                 }
             }
 
-            if (!Game.game_buttons.left) left_press_ms = -1;
-            if ((Game.game_buttons.left && !old_game_buttons.left) || (left_press_ms >= 0 && uptime_ms - left_press_ms >= Consts.AUTOPRESS_PERIOD_MS)) {
+            if (!Game.game_buttons.left) {
+                left_press_ms = -1
+                first_left_press_ms = -1;
+            };
+            if ((Game.game_buttons.left && !old_game_buttons.left) || (left_press_ms >= 0 && uptime_ms - first_left_press_ms >= Consts.AUTOPRESS_DELAY_MS && uptime_ms - left_press_ms >= Consts.AUTOPRESS_PERIOD_MS)) {
+                if (first_left_press_ms < 0) first_left_press_ms = uptime_ms;
                 left_press_ms = uptime_ms;
 
                 if (action_offset_figure(-1)) {
@@ -301,8 +307,12 @@ export function start(default_period=1000, period_level_div=1.05) {
                 }
             }
 
-            if (!Game.game_buttons.right) right_press_ms = -1;
-            if ((Game.game_buttons.right && !old_game_buttons.right) || (right_press_ms >= 0 && uptime_ms - right_press_ms >= Consts.AUTOPRESS_PERIOD_MS)) {
+            if (!Game.game_buttons.right) {
+                right_press_ms = -1;
+                first_right_press_ms = -1;
+            }
+            if ((Game.game_buttons.right && !old_game_buttons.right) || (right_press_ms >= 0 && uptime_ms - first_right_press_ms >= Consts.AUTOPRESS_DELAY_MS && uptime_ms - right_press_ms >= Consts.AUTOPRESS_PERIOD_MS)) {
+                if (first_right_press_ms < 0) first_right_press_ms = uptime_ms;
                 right_press_ms = uptime_ms;
 
                 if (action_offset_figure(1)) {
