@@ -170,6 +170,7 @@ function weld_figure(reselect_figure_cb) {
     }
     
     reselect_figure_cb();
+    Effects.playSound("weld");
 }
 
 function fall_figure(reselect_figure_cb) {

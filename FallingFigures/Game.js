@@ -103,14 +103,21 @@ function bindGuiButton(id, key) {
     const el = document.getElementById(id);
     
     el.addEventListener("pointerdown", () => {
-        game_buttons[key] = true;
-        if (game_funcs_tbl) game_funcs_tbl.control_update();
+        if (!game_buttons[key]) {
+            game_buttons[key] = true;
+            if (game_funcs_tbl) game_funcs_tbl.control_update();
+        }
     });
 
-    el.addEventListener("pointerup", () => {
-        game_buttons[key] = false;
-        if (game_funcs_tbl) game_funcs_tbl.control_update();
-    });
+    const pointerup_cb = () => {
+        if (game_buttons[key]) {
+            game_buttons[key] = false;
+            if (game_funcs_tbl) game_funcs_tbl.control_update();
+        }
+    }
+
+    document.addEventListener("pointerup", pointerup_cb);
+    document.addEventListener("pointercancel", pointerup_cb);
 }
 
 function bindKeyboardButton(keycode, key) {
