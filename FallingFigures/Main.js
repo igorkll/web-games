@@ -1,10 +1,12 @@
 import * as BackgroundList from './backgrounds/BackgroundList.js';
 import * as MusicList from './music/MusicList.js';
+import * as SoundsList from './sounds/SoundsList.js';
 import * as Consts from './Consts.js';
 import * as Game from './Game.js';
 import * as Storage from './Storage.js';
 import * as Settings from './Settings.js';
 import * as Utils from './Utils.js';
+import * as Effects from './Effects.js';
 
 export function selectBackground(path, instantly=false) {
     const old_backgrounds = document.querySelectorAll(".background");
@@ -73,6 +75,8 @@ export function selectScene(id) {
 
 // --------------------------------------------
 
+Effects.preloadSounds(SoundsList.list);
+
 const selecterBackground = document.getElementById("selecter-background");
 const selecterMusic = document.getElementById("selecter-music");
 
@@ -128,6 +132,8 @@ document.getElementById("start-game").addEventListener("click", () => {
     if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen();
     }
+
+    Effects.playSound("gameover");
     
     Game.start();
 });
