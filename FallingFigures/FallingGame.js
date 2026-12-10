@@ -225,7 +225,11 @@ export function start(default_period=1000, period_level_div=1.05) {
     const div_timer_period = () => {
         current_period = current_period / period_level_div;
         if (current_period < Consts.MIN_GAME_TIMER_PERIOD) current_period = Consts.MIN_GAME_TIMER_PERIOD;
-        change_timer_period(current_period);
+        if (Game.game_buttons.down) {
+            change_timer_period(current_period / Consts.SPEED_UP_GAME_BOOST);
+        } else {
+            change_timer_period(current_period);
+        }
     };
 
     timer_cb = () => {
@@ -249,7 +253,7 @@ export function start(default_period=1000, period_level_div=1.05) {
 
             if (Game.game_buttons.down != old_game_buttons.down) {
                 if (Game.game_buttons.down) {
-                    change_timer_period(current_period / 10);
+                    change_timer_period(current_period / Consts.SPEED_UP_GAME_BOOST);
                     timer_cb();
                 } else {
                     change_timer_period(current_period);

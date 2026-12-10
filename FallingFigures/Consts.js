@@ -14,3 +14,5 @@ export const DEF_MUSIC_VOLUME = 1;
 export const DEF_EFFECTS_VOLUME = 1;
 
 export const MIN_GAME_TIMER_PERIOD = 10;
+
+export const SPEED_UP_GAME_BOOST = 10;

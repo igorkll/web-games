@@ -23,6 +23,9 @@
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.5s linear;
+
+    overflow: auto;
+    clip-path: inset(0 round 30px);
 }
 
 .menu-main.selected {
