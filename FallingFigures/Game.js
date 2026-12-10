@@ -91,6 +91,10 @@ export function start() {
     Main.selectScene("scene-game");
 }
 
+const game_pause = document.getElementById("game-pause");
+const game_modal_bg = document.getElementById("game-modal-bg");
+const game_over = document.getElementById("game-over");
+
 export function pause() {
     if (!game_funcs_tbl) return;
     if (game_funcs_tbl.pause_flag) return;
@@ -98,6 +102,9 @@ export function pause() {
 
     clearInterval(game_funcs_tbl.interval_id);
     game_funcs_tbl.pause();
+
+    game_pause.classList.add("selected");
+    game_modal_bg.classList.add("selected");
 }
 
 export function unpause() {
@@ -107,6 +114,9 @@ export function unpause() {
 
     game_funcs_tbl.interval_id = setInterval(gameInterval, 10);
     game_funcs_tbl.unpause();
+
+    game_pause.classList.remove("selected");
+    game_modal_bg.classList.remove("selected");
 }
 
 let old_control_pad_state = false;
@@ -122,9 +132,6 @@ function enableControlPad(state) {
 
     updateGameArrayBlocks();
 }
-
-const game_modal_bg = document.getElementById("game-modal-bg");
-const game_over = document.getElementById("game-over");
 
 function update_score_show() {
     document.querySelectorAll(".score-show").forEach(el => {
