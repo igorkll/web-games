@@ -184,11 +184,17 @@ function action_rotate_figure() {
     let rotated_figure = rotate_figure(current_game.figure);
     if (!check_figure_collision(current_game.figure_x, current_game.figure_y, rotated_figure)) {
         current_game.figure = rotated_figure;
+        return true;
     }
+    return false;
 }
 
 function action_offset_figure(offsetX) {
-    if (!check_figure_collision(current_game.figure_x + offsetX, current_game.figure_y, current_game.figure)) current_game.figure_x += offsetX;
+    if (!check_figure_collision(current_game.figure_x + offsetX, current_game.figure_y, current_game.figure)) {
+        current_game.figure_x += offsetX;
+        return true;
+    }
+    return false;
 }
 
 export function start(default_period=1000, period_level_div=1.05) {
@@ -265,19 +271,30 @@ export function start(default_period=1000, period_level_div=1.05) {
             }
 
             if (Game.game_buttons.left && !old_game_buttons.left) {
-                action_offset_figure(-1);
-                print_game_array();
+                if (action_offset_figure(-1)) {
+                    Effects.playSound("click");
+                    print_game_array();
+                } else {
+                    Effects.playSound("blocked");
+                }
             }
 
             if (Game.game_buttons.right && !old_game_buttons.right) {
-                action_offset_figure(1);
-                print_game_array();
+                if (action_offset_figure(1)) {
+                    Effects.playSound("click");
+                    print_game_array();
+                } else {
+                    Effects.playSound("blocked");
+                }
             }
 
             if ((Game.game_buttons.action1 && !old_game_buttons.action1) || (Game.game_buttons.up && !old_game_buttons.up)) {
-                Effects.playSound("rotate");
-                action_rotate_figure();
-                print_game_array();
+                if (action_rotate_figure()) {
+                    Effects.playSound("rotate");
+                    print_game_array();
+                } else {
+                    Effects.playSound("blocked");
+                }
             }
             
             old_game_buttons = {...Game.game_buttons};
