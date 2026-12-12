@@ -28,6 +28,21 @@
     clip-path: inset(0 round 30px);
 }
 
+.menu-scroll {
+    background-color: #5d5d5d6d;
+    border-radius: 8px;
+    border: 2px solid #ffffff93;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 10px;
+    gap: 15px;
+
+    overflow: auto;
+}
+
 .menu-main.selected {
     opacity: 1;
     pointer-events: auto;
@@ -89,6 +104,10 @@
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+.menu-flex {
+    flex: 1;
 }
 
 .menu-any-button {
