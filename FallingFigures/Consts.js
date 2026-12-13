@@ -9,7 +9,7 @@ export const DEF_SIZE_Y = 30;
 export const DEF_SELECTED_BACKGROUND = 0;
 export const DEF_SELECTED_MUSIC = 0;
 export const DEF_SELECTED_RANDOM_TYPE = 1;
-export const DEF_SELECTED_GHOST_TYPE = 2;
+export const DEF_SELECTED_GHOST_TYPE = 3;
 export const DEF_SELECTED_DIFCL_LEVEL = 2;
 
 export const DEF_MASTER_VOLUME = 0.7;

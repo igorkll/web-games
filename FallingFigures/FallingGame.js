@@ -37,16 +37,18 @@ function print_game_array() {
         }
     }
 
-    if (current_game.ghost_type == 1 || current_game.ghost_type == 2) {
+    if (current_game.ghost_type == 1 || current_game.ghost_type == 3) {
         const figure_size = current_game.figure.length;
         for (let iy = 0; iy < figure_size; iy++) {
             for (let ix = 0; ix < figure_size; ix++) {
                 if (current_game.figure[iy][ix]) {
-                    for (let iy2 = 0; iy2 < Game.game_size_y; iy2++) {
+                    for (let iy2 = 0; iy2 < Game.game_size_y+4; iy2++) {
                         const tix = ix + current_game.figure_x;
                         const tiy = iy + current_game.figure_y + iy2;
                         if (tix >= 0 && tiy >= 0 && tix < Game.game_size_x && tiy < Game.game_size_y) {
-                            if (!Game.game_array[tiy][tix].classList.contains("game-block-used")) {
+                            if (current_game.raw_game_array[tiy][tix]) {
+                                break;
+                            } else if (!Game.game_array[tiy][tix].classList.contains("game-block-used")) {
                                 Game.game_array[tiy][tix].style.backgroundColor = Consts.COLOR_SHADOW;
                             }
                         }
@@ -57,10 +59,29 @@ function print_game_array() {
     }
 
     if (current_game.ghost_type == 2 || current_game.ghost_type == 3) {
+        const figure_size = current_game.figure.length;
         let figure_y = current_game.figure_y;
 
+        for (let iy2 = 0; iy2 < Game.game_size_y+4; iy2++) {
+            figure_y++;
+            let collision = false;
+            for (let iy = 0; iy < figure_size; iy++) {
+                for (let ix = 0; ix < figure_size; ix++) {
+                    if (current_game.figure[iy][ix]) {
+                        const tix = ix + current_game.figure_x;
+                        const tiy = iy + figure_y;
+                        if (tiy >= Game.game_size_y || current_game.raw_game_array[tiy][tix]) {
+                            collision = true;
+                            break;
+                        }
+                    }
+                }
+                if (collision) break;
+            }
+            if (collision) break;
+        }
+        figure_y--;
 
-        const figure_size = current_game.figure.length;
         for (let iy = 0; iy < figure_size; iy++) {
             for (let ix = 0; ix < figure_size; ix++) {
                 if (current_game.figure[iy][ix]) {
