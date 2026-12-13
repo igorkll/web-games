@@ -36,7 +36,7 @@ function realStart() {
     
     const storage = Storage.getStorage();
     const difcl_level = Consts.DIFCL_LEVELS[storage.selected_difcl_level];
-    game_funcs_tbl = FallingGame.start(difcl_level.default_period, difcl_level.period_level_div);
+    game_funcs_tbl = FallingGame.start(difcl_level.default_period, difcl_level.period_level_div, storage.selected_random_type, storage.selected_ghost_type);
 }
 
 function realStop() {

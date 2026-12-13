@@ -224,7 +224,7 @@ function action_offset_figure(offsetX) {
     return false;
 }
 
-export function start(default_period=1000, period_level_div=1.05) {
+export function start(default_period=1000, period_level_div=1.05, random_type=1, ghost_type=2) {
     current_game = {};
 
     current_game.raw_game_array = [];
