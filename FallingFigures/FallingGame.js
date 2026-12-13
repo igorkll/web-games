@@ -26,15 +26,30 @@ function print_game_array() {
         }
     }
 
+    for (let iy = 0; iy < Game.game_size_y; iy++) {
+        for (let ix = 0; ix < Game.game_size_x; ix++) {
+            const el = Game.game_array[iy][ix];
+            if (el.style.backgroundColor == "") {
+                el.classList.remove("game-block-used");
+            } else {
+                el.classList.add("game-block-used");
+            }
+        }
+    }
+
     if (current_game.ghost_type == 1 || current_game.ghost_type == 2) {
         const figure_size = current_game.figure.length;
         for (let iy = 0; iy < figure_size; iy++) {
             for (let ix = 0; ix < figure_size; ix++) {
                 if (current_game.figure[iy][ix]) {
-                    const tix = ix + current_game.figure_x;
-                    const tiy = iy + current_game.figure_y;
-                    if (tix >= 0 && tiy >= 0 && tix < Game.game_size_x && tiy < Game.game_size_y) {
-                        Game.game_array[tiy][tix].style.backgroundColor = current_game.figure[iy][ix];
+                    for (let iy2 = 0; iy2 < Game.game_size_y; iy2++) {
+                        const tix = ix + current_game.figure_x;
+                        const tiy = iy + current_game.figure_y + iy2;
+                        if (tix >= 0 && tiy >= 0 && tix < Game.game_size_x && tiy < Game.game_size_y) {
+                            if (!Game.game_array[tiy][tix].classList.contains("game-block-used")) {
+                                Game.game_array[tiy][tix].style.backgroundColor = Consts.COLOR_SHADOW;
+                            }
+                        }
                     }
                 }
             }
@@ -55,17 +70,6 @@ function print_game_array() {
                         Game.game_array[tiy][tix].style.backgroundColor = Consts.COLOR_GHOST;
                     }
                 }
-            }
-        }
-    }
-
-    for (let iy = 0; iy < Game.game_size_y; iy++) {
-        for (let ix = 0; ix < Game.game_size_x; ix++) {
-            const el = Game.game_array[iy][ix];
-            if (el.style.backgroundColor == "") {
-                el.classList.remove("game-block-used");
-            } else {
-                el.classList.add("game-block-used");
             }
         }
     }
