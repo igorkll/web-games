@@ -70,6 +70,8 @@ function print_game_array() {
                     if (current_game.figure[iy][ix]) {
                         const tix = ix + current_game.figure_x;
                         const tiy = iy + figure_y;
+                        console.log(tiy, tix);
+                        console.log(tiy, tix);
                         if (tiy >= Game.game_size_y || current_game.raw_game_array[tiy][tix]) {
                             collision = true;
                             break;
@@ -82,17 +84,21 @@ function print_game_array() {
         }
         figure_y--;
 
-        for (let iy = 0; iy < figure_size; iy++) {
-            for (let ix = 0; ix < figure_size; ix++) {
+        for (let ix = 0; ix < figure_size; ix++) {
+            let firstPixel = false;
+            for (let iy = figure_size; iy >= 0; iy--) {
                 if (current_game.figure[iy][ix]) {
                     const tix = ix + current_game.figure_x;
                     const tiy = iy + figure_y;
                     if (tix >= 0 && tiy >= 0 && tix < Game.game_size_x && tiy < Game.game_size_y) {
                         Game.game_array[tiy][tix].style.backgroundColor = Consts.COLOR_GHOST;
-                        for (let iy2 = tiy; iy2 < Game.game_size_y; iy2++) {
-                            if (!current_game.raw_game_array[iy2][tix]) {
-                                Game.game_array[iy2][tix].style.backgroundColor = '';
+                        if (!firstPixel) {
+                            for (let iy2 = tiy; iy2 < Game.game_size_y; iy2++) {
+                                if (!current_game.raw_game_array[iy2][tix]) {
+                                    Game.game_array[iy2][tix].style.backgroundColor = '';
+                                }
                             }
+                            firstPixel = true;
                         }
                     }
                 }
