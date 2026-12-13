@@ -42,7 +42,7 @@ function print_game_array() {
         for (let iy = 0; iy < figure_size; iy++) {
             for (let ix = 0; ix < figure_size; ix++) {
                 if (current_game.figure[iy][ix]) {
-                    for (let iy2 = 0; iy2 < Game.game_size_y+4; iy2++) {
+                    for (let iy2 = 0; iy2 < Game.game_size_y+figure_size; iy2++) {
                         const tix = ix + current_game.figure_x;
                         const tiy = iy + current_game.figure_y + iy2;
                         if (tix >= 0 && tiy >= 0 && tix < Game.game_size_x && tiy < Game.game_size_y) {
@@ -62,7 +62,7 @@ function print_game_array() {
         const figure_size = current_game.figure.length;
         let figure_y = current_game.figure_y;
 
-        for (let iy2 = 0; iy2 < Game.game_size_y+4; iy2++) {
+        for (let iy2 = 0; iy2 < Game.game_size_y+figure_size; iy2++) {
             figure_y++;
             let collision = false;
             for (let iy = 0; iy < figure_size; iy++) {
@@ -168,7 +168,7 @@ function burn_line_check() {
 }
 
 function select_figure(random_type) {
-    const figures_set = ConstData.figures_4;
+    const figures_set = ConstData.figures_6;
 
     if (random_type == 0) {
         return figures_set[Utils.randomInt(0, figures_set.length - 1)];

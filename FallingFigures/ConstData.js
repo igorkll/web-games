@@ -1,3 +1,5 @@
+import * as FigureGenerator from './FigureGenerator.js';
+
 export const colors_1 = [
     "#FD3E3E",
     "#b80000",
@@ -74,3 +76,7 @@ export const figures_4 = [
     ]
 ];
 
+export const figures_5 = FigureGenerator.buildFigures(5); //  18 фигур
+export const figures_6 = FigureGenerator.buildFigures(6); //  60 фигур
+export const figures_7 = FigureGenerator.buildFigures(7); // 196 фигур
+export const figures_8 = FigureGenerator.buildFigures(8); // 704 фигуры
