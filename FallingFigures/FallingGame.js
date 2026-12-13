@@ -89,6 +89,11 @@ function print_game_array() {
                     const tiy = iy + figure_y;
                     if (tix >= 0 && tiy >= 0 && tix < Game.game_size_x && tiy < Game.game_size_y) {
                         Game.game_array[tiy][tix].style.backgroundColor = Consts.COLOR_GHOST;
+                        for (let iy2 = tiy; iy2 < Game.game_size_y; iy2++) {
+                            if (!current_game.raw_game_array[iy2][tix]) {
+                                Game.game_array[iy2][tix].style.backgroundColor = '';
+                            }
+                        }
                     }
                 }
             }
