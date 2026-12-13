@@ -51,6 +51,6 @@ export const DIFCL_LEVELS = [
     }
 ];
 
-export const COLOR_SHADOW = "#6f6f6f";
-export const COLOR_GHOST = "#c5c5c5";
+export const COLOR_SHADOW = "#787878bd";
+export const COLOR_GHOST = "#fffffff1";
 

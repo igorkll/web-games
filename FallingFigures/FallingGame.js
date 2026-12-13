@@ -89,7 +89,10 @@ function print_game_array() {
                     const tix = ix + current_game.figure_x;
                     const tiy = iy + figure_y;
                     if (tix >= 0 && tiy >= 0 && tix < Game.game_size_x && tiy < Game.game_size_y) {
-                        Game.game_array[tiy][tix].style.backgroundColor = Consts.COLOR_GHOST;
+                        if (!Game.game_array[tiy][tix].classList.contains("game-block-used")) {
+                            Game.game_array[tiy][tix].style.backgroundColor = Consts.COLOR_GHOST;
+                            Game.game_array[tiy][tix].classList.add("game-block-used");
+                        }
                         if (!firstPixel) {
                             for (let iy2 = tiy+1; iy2 < Game.game_size_y; iy2++) {
                                 if (!current_game.raw_game_array[iy2][tix]) {
