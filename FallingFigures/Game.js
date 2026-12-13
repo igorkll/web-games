@@ -33,7 +33,10 @@ window.addEventListener('resize', updateGameArrayBlocks);
 
 function realStart() {
     if (game_funcs_tbl) return;
-    game_funcs_tbl = FallingGame.start();
+    
+    const storage = Storage.getStorage();
+    const difcl_level = Consts.DIFCL_LEVELS[storage.selected_difcl_level];
+    game_funcs_tbl = FallingGame.start(difcl_level.default_period, difcl_level.period_level_div);
 }
 
 function realStop() {

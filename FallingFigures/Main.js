@@ -91,6 +91,7 @@ const selecterBackground = document.getElementById("selecter-background");
 const selecterMusic = document.getElementById("selecter-music");
 const selecterRndType = document.getElementById("selecter-rnd-type");
 const selecterGhostType = document.getElementById("selecter-ghost-type");
+const selecterDifclLevel = document.getElementById("selecter-difcl-level");
 
 const _settings = Storage.getStorage();
 const default_selected_background = _settings.selected_background ?? Consts.DEF_SELECTED_BACKGROUND;
@@ -124,10 +125,17 @@ bindSelecter(selecterGhostType, (selectedElement, index) => {
     Storage.setStorage(local_settings);
 });
 
+fillSelecter(selecterDifclLevel, Consts.DIFCL_LEVELS, (selectedElement, index) => {
+    const local_settings = Storage.getStorage();
+    local_settings.selected_difcl_level = index;
+    Storage.setStorage(local_settings);
+});
+
 fillSelecterSelect(selecterBackground, default_selected_background);
 fillSelecterSelect(selecterMusic, default_selected_music);
 fillSelecterSelect(selecterRndType, _settings.selected_random_type ?? Consts.DEF_SELECTED_RANDOM_TYPE);
 fillSelecterSelect(selecterGhostType, _settings.selected_ghost_type ?? Consts.DEF_SELECTED_GHOST_TYPE);
+fillSelecterSelect(selecterDifclLevel, _settings.selected_difcl_level ?? Consts.DEF_SELECTED_DIFCL_LEVEL);
 
 const audio = new Audio();
 audio.loop = true;
@@ -168,12 +176,14 @@ document.getElementById("main-settings-reset").addEventListener("click", () => {
     settings.selected_music = Consts.DEF_SELECTED_MUSIC;
     settings.selected_random_type = Consts.DEF_SELECTED_RANDOM_TYPE;
     settings.selected_ghost_type = Consts.DEF_SELECTED_GHOST_TYPE;
+    settings.selected_difcl_level = Consts.DEF_SELECTED_DIFCL_LEVEL;
     Storage.setStorage(settings);
 
     fillSelecterSelect(selecterBackground, settings.selected_background);
     fillSelecterSelect(selecterMusic, settings.selected_music);
     fillSelecterSelect(selecterRndType, settings.selected_random_type);
     fillSelecterSelect(selecterGhostType, settings.selected_ghost_type);
+    fillSelecterSelect(selecterDifclLevel, settings.selected_difcl_level);
 
     selectBackground(BackgroundList.list[settings.selected_background].url);
     selectMusic(MusicList.list[settings.selected_music].url);

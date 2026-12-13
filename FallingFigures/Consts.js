@@ -23,24 +23,29 @@ export const SPEED_UP_GAME_BOOST = 10;
 export const AUTOPRESS_DELAY_MS = 500;
 export const AUTOPRESS_PERIOD_MS = 100;
 
-export const DEF_DIFCL_LEVELS = [
+export const DIFCL_LEVELS = [
     {
+        title: "E2",
         default_period: 1250,
         period_level_div: 1.01
     },
     {
+        title: "E1",
         default_period: 1000,
         period_level_div: 1.02
     },
     {
+        title: "D",
         default_period: 750,
         period_level_div: 1.05
     },
     {
+        title: "H1",
         default_period: 500,
         period_level_div: 1.1
     },
     {
+        title: "H2",
         default_period: 300,
         period_level_div: 1.25
     }
