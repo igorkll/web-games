@@ -97,9 +97,23 @@ function burn_line_check() {
     return false;
 }
 
-function select_figure() {
+function select_figure(random_type) {
     const figures_set = ConstData.figures_4;
-    return figures_set[Utils.randomInt(0, figures_set.length - 1)];
+
+    if (random_type == 0) {
+        return figures_set[Utils.randomInt(0, figures_set.length - 1)];
+    } else {
+        if (current_game.bag.length == 0) {
+            current_game.bag = [];
+            for (let i = 0; i < random_type; i++) {
+                for (let i2 = 0; i2 < figures_set.length; i2++) {
+                    current_game.bag.push(figures_set[i2]);
+                }
+            }
+        }
+
+        return current_game.bag.splice(Utils.randomInt(0, current_game.bag.length - 1), 1)[0];
+    }
 }
 
 function select_color() {
@@ -227,6 +241,10 @@ function action_offset_figure(offsetX) {
 export function start(default_period=1000, period_level_div=1.05, random_type=1, ghost_type=2) {
     current_game = {};
 
+    if (random_type > 0) {
+        current_game.bag = [];
+    }
+
     current_game.raw_game_array = [];
     for (let iy = 0; iy < Game.game_size_y; iy++) {
         current_game.raw_game_array[iy] = [];
@@ -237,7 +255,7 @@ export function start(default_period=1000, period_level_div=1.05, random_type=1,
     
     const reselect_figure = () => {
         let rotate = Utils.randomInt(0, 3);
-        let figure = rotate_figure(random_paint_figure(select_figure()), rotate);
+        let figure = rotate_figure(random_paint_figure(select_figure(random_type)), rotate);
         let dimensions = get_figure_dimensions(figure);
 
         current_game.figure_x = Utils.randomInt(0, Game.game_size_x - dimensions[2]) - dimensions[0];
