@@ -26,6 +26,39 @@ function print_game_array() {
         }
     }
 
+    if (current_game.ghost_type == 1 || current_game.ghost_type == 2) {
+        const figure_size = current_game.figure.length;
+        for (let iy = 0; iy < figure_size; iy++) {
+            for (let ix = 0; ix < figure_size; ix++) {
+                if (current_game.figure[iy][ix]) {
+                    const tix = ix + current_game.figure_x;
+                    const tiy = iy + current_game.figure_y;
+                    if (tix >= 0 && tiy >= 0 && tix < Game.game_size_x && tiy < Game.game_size_y) {
+                        Game.game_array[tiy][tix].style.backgroundColor = current_game.figure[iy][ix];
+                    }
+                }
+            }
+        }
+    }
+
+    if (current_game.ghost_type == 2 || current_game.ghost_type == 3) {
+        let figure_y = current_game.figure_y;
+
+
+        const figure_size = current_game.figure.length;
+        for (let iy = 0; iy < figure_size; iy++) {
+            for (let ix = 0; ix < figure_size; ix++) {
+                if (current_game.figure[iy][ix]) {
+                    const tix = ix + current_game.figure_x;
+                    const tiy = iy + figure_y;
+                    if (tix >= 0 && tiy >= 0 && tix < Game.game_size_x && tiy < Game.game_size_y) {
+                        Game.game_array[tiy][tix].style.backgroundColor = Consts.COLOR_GHOST;
+                    }
+                }
+            }
+        }
+    }
+
     for (let iy = 0; iy < Game.game_size_y; iy++) {
         for (let ix = 0; ix < Game.game_size_x; ix++) {
             const el = Game.game_array[iy][ix];
@@ -240,6 +273,7 @@ function action_offset_figure(offsetX) {
 
 export function start(default_period=1000, period_level_div=1.05, random_type=1, ghost_type=2) {
     current_game = {};
+    current_game.ghost_type = ghost_type;
 
     if (random_type > 0) {
         current_game.bag = [];
