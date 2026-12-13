@@ -65,6 +65,16 @@ function fillSelecter(selecter, list, callback) {
     });
 }
 
+function bindSelecter(selecter, callback) {
+    for (let i = 0; i < selecter.children.length; i++) {
+        const el = selecter.children[i];
+        el.addEventListener("click", () => {
+            fillSelecterSelect(selecter, i);
+            callback(el, i);
+        });
+    }
+}
+
 export function selectScene(id) {
     for (const child of document.body.children) {
         child.classList.remove("selected");
@@ -79,6 +89,8 @@ Effects.preloadSounds(SoundsList.list);
 
 const selecterBackground = document.getElementById("selecter-background");
 const selecterMusic = document.getElementById("selecter-music");
+const selecterRndType = document.getElementById("selecter-rnd-type");
+const selecterGhostType = document.getElementById("selecter-ghost-type");
 
 const _settings = Storage.getStorage();
 const default_selected_background = _settings.selected_background ?? Consts.DEF_SELECTED_BACKGROUND;
@@ -89,7 +101,7 @@ fillSelecter(selecterBackground, BackgroundList.list, (selectedElement, index) =
     local_settings.selected_background = index;
     Storage.setStorage(local_settings);
 
-    selectBackground(selectedElement.url)
+    selectBackground(selectedElement.url);
 });
 
 fillSelecter(selecterMusic, MusicList.list, (selectedElement, index) => {
@@ -97,11 +109,25 @@ fillSelecter(selecterMusic, MusicList.list, (selectedElement, index) => {
     local_settings.selected_music = index;
     Storage.setStorage(local_settings);
 
-    selectMusic(selectedElement.url)
+    selectMusic(selectedElement.url);
+});
+
+bindSelecter(selecterRndType, (selectedElement, index) => {
+    const local_settings = Storage.getStorage();
+    local_settings.selected_random_type = index;
+    Storage.setStorage(local_settings);
+});
+
+bindSelecter(selecterGhostType, (selectedElement, index) => {
+    const local_settings = Storage.getStorage();
+    local_settings.selected_ghost_type = index;
+    Storage.setStorage(local_settings);
 });
 
 fillSelecterSelect(selecterBackground, default_selected_background);
 fillSelecterSelect(selecterMusic, default_selected_music);
+fillSelecterSelect(selecterRndType, _settings.selected_random_type ?? Consts.DEF_SELECTED_RANDOM_TYPE);
+fillSelecterSelect(selecterGhostType, _settings.selected_ghost_type ?? Consts.DEF_SELECTED_GHOST_TYPE);
 
 const audio = new Audio();
 audio.loop = true;
@@ -124,7 +150,7 @@ selectBackground(BackgroundList.list[default_selected_background].url, true);
 
 document.addEventListener("click", () => {
     if (!musicStarted) {
-        selectMusic(MusicList.list[default_selected_music].url);
+        selectMusic(MusicList.list[Storage.getStorage().selected_music].url);
     }
 });
 
@@ -134,6 +160,23 @@ document.getElementById("start-game").addEventListener("click", () => {
     }
     
     Game.start();
+});
+
+document.getElementById("main-settings-reset").addEventListener("click", () => {
+    const settings = Storage.getStorage();
+    settings.selected_background = Consts.DEF_SELECTED_BACKGROUND;
+    settings.selected_music = Consts.DEF_SELECTED_MUSIC;
+    settings.selected_random_type = Consts.DEF_SELECTED_RANDOM_TYPE;
+    settings.selected_ghost_type = Consts.DEF_SELECTED_GHOST_TYPE;
+    Storage.setStorage(settings);
+
+    fillSelecterSelect(selecterBackground, settings.selected_background);
+    fillSelecterSelect(selecterMusic, settings.selected_music);
+    fillSelecterSelect(selecterRndType, settings.selected_random_type);
+    fillSelecterSelect(selecterGhostType, settings.selected_ghost_type);
+
+    selectBackground(BackgroundList.list[settings.selected_background].url);
+    selectMusic(MusicList.list[settings.selected_music].url);
 });
 
 document.addEventListener('contextmenu', (e) => {
