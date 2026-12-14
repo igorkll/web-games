@@ -177,6 +177,7 @@ document.getElementById("main-settings-reset").addEventListener("click", () => {
     settings.selected_random_type = Consts.DEF_SELECTED_RANDOM_TYPE;
     settings.selected_ghost_type = Consts.DEF_SELECTED_GHOST_TYPE;
     settings.selected_difcl_level = Consts.DEF_SELECTED_DIFCL_LEVEL;
+    settings.figures_sets = structuredClone(Consts.FIGURES_SETS_DEFAULT_ENABLED);
     Storage.setStorage(settings);
 
     fillSelecterSelect(selecterBackground, settings.selected_background);
@@ -187,6 +188,7 @@ document.getElementById("main-settings-reset").addEventListener("click", () => {
 
     selectBackground(BackgroundList.list[settings.selected_background].url);
     selectMusic(MusicList.list[settings.selected_music].url);
+    updateEnabledFiguresSets();
 });
 
 document.addEventListener('contextmenu', (e) => {
@@ -218,7 +220,7 @@ for (const figure_set of all_figures_set) {
 }
 
 if (!_settings.figures_sets) {
-    _settings.figures_sets = Consts.FIGURES_SETS_DEFAULT_ENABLED;
+    _settings.figures_sets = structuredClone(Consts.FIGURES_SETS_DEFAULT_ENABLED);
     Storage.setStorage(_settings);
 }
 

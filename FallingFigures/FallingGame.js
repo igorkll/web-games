@@ -328,15 +328,22 @@ export function start(figures, figures_mt, default_period=1000, period_level_div
             current_game.raw_game_array[iy][ix] = "";
         }
     }
-    
-    const reselect_figure = () => {
+
+    const raw_figure_select = () => {
         let rotate = Utils.randomInt(0, 3);
         let figure = rotate_figure(random_paint_figure(select_figure(random_type)), rotate);
-        let dimensions = get_figure_dimensions(figure);
+        return figure;
+    }
 
+    current_game.next_figure = raw_figure_select();
+    
+    const reselect_figure = () => {
+        let dimensions = get_figure_dimensions(current_game.next_figure);
         current_game.figure_x = Utils.randomInt(0, Game.game_size_x - dimensions[2]) - dimensions[0];
         current_game.figure_y = 1 - dimensions[1] - dimensions[3];
-        current_game.figure = figure;
+        current_game.figure = current_game.next_figure;
+
+        current_game.next_figure = raw_figure_select();
     };
 
     reselect_figure();
