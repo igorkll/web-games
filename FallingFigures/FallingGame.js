@@ -172,18 +172,21 @@ function select_figure(random_type) {
 
     if (random_type == 0) {
         return figures_set[Utils.randomInt(0, figures_set.length - 1)];
-    } else {
-        if (current_game.bag.length == 0) {
-            current_game.bag = [];
-            for (let i = 0; i < random_type; i++) {
-                for (let i2 = 0; i2 < figures_set.length; i2++) {
-                    current_game.bag.push(figures_set[i2]);
-                }
+    } else if (random_type == 4) {
+        const collection = current_game.figures_mt[Utils.randomInt(0, current_game.figures_mt.length - 1)];
+        return collection[Utils.randomInt(0, collection.length - 1)];
+    }
+
+    if (current_game.bag.length == 0) {
+        current_game.bag = [];
+        for (let i = 0; i < random_type; i++) {
+            for (let i2 = 0; i2 < figures_set.length; i2++) {
+                current_game.bag.push(figures_set[i2]);
             }
         }
-
-        return current_game.bag.splice(Utils.randomInt(0, current_game.bag.length - 1), 1)[0];
     }
+
+    return current_game.bag.splice(Utils.randomInt(0, current_game.bag.length - 1), 1)[0];
 }
 
 function select_color() {
@@ -308,10 +311,11 @@ function action_offset_figure(offsetX) {
     return false;
 }
 
-export function start(figures, default_period=1000, period_level_div=1.05, random_type=1, ghost_type=2) {
+export function start(figures, figures_mt, default_period=1000, period_level_div=1.05, random_type=1, ghost_type=2) {
     current_game = {};
     current_game.ghost_type = ghost_type;
     current_game.figures = figures ?? ConstData.figures_4;
+    current_game.figures_mt = figures_mt ?? [ConstData.figures_4];
 
     if (random_type > 0) {
         current_game.bag = [];

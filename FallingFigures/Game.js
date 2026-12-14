@@ -38,14 +38,17 @@ function realStart() {
     const storage = Storage.getStorage();
     const difcl_level = Consts.DIFCL_LEVELS[storage.selected_difcl_level ?? Consts.DEF_SELECTED_DIFCL_LEVEL];
     const figures = [];
+    const figures_mt = [];
 
-    for (const figure_set of storage.figures_sets) {
-        for (const figure of ConstData[figure_set]) {
+    for (const figure_set_key of storage.figures_sets) {
+        const figure_set = ConstData[figure_set_key];
+        figures_mt.push(figure_set);
+        for (const figure of figure_set) {
             figures.push(figure);
         }
     }
 
-    game_funcs_tbl = FallingGame.start(figures, difcl_level.default_period, difcl_level.period_level_div, storage.selected_random_type ?? Consts.DEF_SELECTED_RANDOM_TYPE, storage.selected_ghost_type ?? Consts.DEF_SELECTED_GHOST_TYPE);
+    game_funcs_tbl = FallingGame.start(figures, figures_mt, difcl_level.default_period, difcl_level.period_level_div, storage.selected_random_type ?? Consts.DEF_SELECTED_RANDOM_TYPE, storage.selected_ghost_type ?? Consts.DEF_SELECTED_GHOST_TYPE);
 }
 
 function realStop() {
