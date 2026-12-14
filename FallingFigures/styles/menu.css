@@ -67,6 +67,12 @@
     gap: 15px;
 }
 
+.menu-hor-box-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
 .menu-hor-cen-box {
     display: flex;
     flex-direction: row;

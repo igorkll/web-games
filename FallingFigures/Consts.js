@@ -54,3 +54,5 @@ export const DIFCL_LEVELS = [
 export const COLOR_SHADOW = "#585858bd";
 export const COLOR_GHOST = "#fffffff1";
 
+export const FIGURES_SETS_DEFAULT_ENABLED = ["figures_4"];
+

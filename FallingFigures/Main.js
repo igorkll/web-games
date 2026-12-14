@@ -192,3 +192,31 @@ document.getElementById("main-settings-reset").addEventListener("click", () => {
 document.addEventListener('contextmenu', (e) => {
     e.preventDefault();
 });
+
+// --------------------------------------------
+
+const all_figures_set = ["figures_1", "figures_2", "figures_2a", "figures_3", "figures_3a", "figures_4", "figures_5", "figures_6", "figures_7"];
+let figures_set_buttons = [];
+for (const figure_set of all_figures_set) {
+    figures_set_buttons.push(document.getElementById(figure_set));
+}
+
+if (!_settings.figures_sets) {
+    _settings.figures_sets = Consts.FIGURES_SETS_DEFAULT_ENABLED;
+    Storage.setStorage(_settings);
+}
+
+function updateEnabledFiguresSets() {
+    const settings = Storage.getStorage();
+
+    for (const figure_set_button of figures_set_buttons) {
+        figure_set_button.classList.remove("selected");
+    }
+
+    for (const enabled_figure_set of settings.figures_sets) {
+        document.getElementById(enabled_figure_set).classList.add("selected");
+    }
+}
+
+updateEnabledFiguresSets();
+
