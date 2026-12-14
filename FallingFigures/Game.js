@@ -27,6 +27,7 @@ function updateGameArrayBlocks() {
 
     document.querySelectorAll('.game-block').forEach(el => {
         el.style.width = el.offsetHeight + 'px';
+        el.style.border = `${el.offsetHeight / 10}px solid #2e2e2e93`;
     });
 }
 

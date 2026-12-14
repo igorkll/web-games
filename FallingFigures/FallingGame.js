@@ -330,9 +330,14 @@ export function start(figures, figures_mt, default_period=1000, period_level_div
     }
 
     const raw_figure_select = () => {
-        let rotate = Utils.randomInt(0, 3);
-        let figure = rotate_figure(random_paint_figure(select_figure(random_type)), rotate);
-        return figure;
+        while (true) {
+            let rotate = Utils.randomInt(0, 3);
+            let figure = rotate_figure(random_paint_figure(select_figure(random_type)), rotate);
+            let dimensions = get_figure_dimensions(figure);
+            if (dimensions[2] <= Game.game_size_x) {
+                return figure;
+            }
+        }
     }
 
     current_game.next_figure = raw_figure_select();

@@ -103,8 +103,7 @@
 
 .game-block {
     background-color: #ffffff53;
-    border-radius: 0.5vh;
-    border: 0.2vh solid #2e2e2e93;
+    border-radius: 25%;
     position: relative;
 }
 
@@ -123,7 +122,7 @@
     transform: translate(-50%, -50%);
 
     background-color: #34343458;
-    border-radius: 0.25vh;
+    border-radius: 12.5%;
 }
 
 .game-main.selected {
