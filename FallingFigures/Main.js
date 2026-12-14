@@ -92,6 +92,7 @@ const selecterMusic = document.getElementById("selecter-music");
 const selecterRndType = document.getElementById("selecter-rnd-type");
 const selecterGhostType = document.getElementById("selecter-ghost-type");
 const selecterDifclLevel = document.getElementById("selecter-difcl-level");
+const selecterGameSize = document.getElementById("selecter-game-size");
 
 const _settings = Storage.getStorage();
 const default_selected_background = _settings.selected_background ?? Consts.DEF_SELECTED_BACKGROUND;
@@ -131,11 +132,18 @@ fillSelecter(selecterDifclLevel, Consts.DIFCL_LEVELS, (selectedElement, index) =
     Storage.setStorage(local_settings);
 });
 
+bindSelecter(selecterGameSize, (selectedElement, index) => {
+    const local_settings = Storage.getStorage();
+    local_settings.selected_game_size = index;
+    Storage.setStorage(local_settings);
+});
+
 fillSelecterSelect(selecterBackground, default_selected_background);
 fillSelecterSelect(selecterMusic, default_selected_music);
 fillSelecterSelect(selecterRndType, _settings.selected_random_type ?? Consts.DEF_SELECTED_RANDOM_TYPE);
 fillSelecterSelect(selecterGhostType, _settings.selected_ghost_type ?? Consts.DEF_SELECTED_GHOST_TYPE);
 fillSelecterSelect(selecterDifclLevel, _settings.selected_difcl_level ?? Consts.DEF_SELECTED_DIFCL_LEVEL);
+fillSelecterSelect(selecterGameSize, _settings.selected_game_size ?? Consts.DEF_SELECTED_GAME_SIZE);
 
 const audio = new Audio();
 audio.loop = true;
@@ -177,6 +185,7 @@ document.getElementById("main-settings-reset").addEventListener("click", () => {
     settings.selected_random_type = Consts.DEF_SELECTED_RANDOM_TYPE;
     settings.selected_ghost_type = Consts.DEF_SELECTED_GHOST_TYPE;
     settings.selected_difcl_level = Consts.DEF_SELECTED_DIFCL_LEVEL;
+    settings.selected_game_size = Consts.DEF_SELECTED_GAME_SIZE;
     settings.figures_sets = structuredClone(Consts.FIGURES_SETS_DEFAULT_ENABLED);
     Storage.setStorage(settings);
 
@@ -185,6 +194,7 @@ document.getElementById("main-settings-reset").addEventListener("click", () => {
     fillSelecterSelect(selecterRndType, settings.selected_random_type);
     fillSelecterSelect(selecterGhostType, settings.selected_ghost_type);
     fillSelecterSelect(selecterDifclLevel, settings.selected_difcl_level);
+    fillSelecterSelect(selecterGameSize, settings.selected_game_size);
 
     selectBackground(BackgroundList.list[settings.selected_background].url);
     selectMusic(MusicList.list[settings.selected_music].url);

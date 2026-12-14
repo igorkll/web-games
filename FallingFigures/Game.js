@@ -83,8 +83,9 @@ export function start() {
     game_array = [];
     
     const settings = Storage.getStorage();
-    game_size_x = settings.size_x ?? Consts.DEF_SIZE_X;
-    game_size_y = settings.size_y ?? Consts.DEF_SIZE_Y;
+    const gameSize = Consts.GAME_SIZES[settings.selected_game_size];
+    game_size_x = gameSize[0];
+    game_size_y = gameSize[1];
 
     game_zone.style.gridTemplateColumns = `repeat(${game_size_x}, 1fr)`;
     game_zone.style.gridTemplateRows = `repeat(${game_size_y}, 1fr)`;
