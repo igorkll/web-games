@@ -198,7 +198,23 @@ document.addEventListener('contextmenu', (e) => {
 const all_figures_set = ["figures_1", "figures_2", "figures_2a", "figures_3", "figures_3a", "figures_4", "figures_5", "figures_6", "figures_7"];
 let figures_set_buttons = [];
 for (const figure_set of all_figures_set) {
-    figures_set_buttons.push(document.getElementById(figure_set));
+    const figure_set_button = document.getElementById(figure_set);
+    figure_set_button.addEventListener("click", () => {
+        const settings = Storage.getStorage();
+
+        if (settings.figures_sets.includes(figure_set)) {
+            if (settings.figures_sets.length > 1) {
+                settings.figures_sets = settings.figures_sets.filter(checkSet => checkSet != figure_set);
+            }
+        } else {
+            settings.figures_sets.push(figure_set);
+        }
+
+        Storage.setStorage(settings);
+
+        updateEnabledFiguresSets();
+    });
+    figures_set_buttons.push(figure_set_button);
 }
 
 if (!_settings.figures_sets) {
