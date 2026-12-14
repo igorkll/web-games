@@ -23,6 +23,64 @@ export const colors_1 = [
     "#a9008f"
 ];
 
+export const figures_1 = [
+    [
+        [0, 0, 0],
+        [0, 1, 0],
+        [0, 0, 0]
+    ]
+];
+
+export const figures_2 = [
+    [
+        [0, 1, 0],
+        [0, 1, 0],
+        [0, 0, 0]
+    ]
+];
+
+export const figures_2a = [
+    [
+        [0, 1],
+        [1, 0]
+    ]
+];
+
+export const figures_3 = [
+    [
+        [0, 1, 0],
+        [0, 1, 0],
+        [0, 1, 0]
+    ],
+    [
+        [0, 1],
+        [1, 1]
+    ]
+];
+
+export const figures_3a = [
+    [
+        [0, 1, 0],
+        [0, 1, 0],
+        [0, 0, 1]
+    ],
+    [
+        [0, 0, 1],
+        [0, 1, 0],
+        [0, 0, 1]
+    ],
+    [
+        [1, 0, 0],
+        [0, 1, 0],
+        [0, 0, 1]
+    ],
+    [
+        [0, 1, 0],
+        [0, 1, 0],
+        [1, 0, 0]
+    ],
+];
+
 export const figures_4 = [
     // I — 4x4
     [
@@ -79,4 +137,3 @@ export const figures_4 = [
 export const figures_5 = FigureGenerator.buildFigures(5); //  18 фигур
 export const figures_6 = FigureGenerator.buildFigures(6); //  60 фигур
 export const figures_7 = FigureGenerator.buildFigures(7); // 196 фигур
-export const figures_8 = FigureGenerator.buildFigures(8); // 704 фигуры

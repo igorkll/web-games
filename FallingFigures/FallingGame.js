@@ -168,7 +168,7 @@ function burn_line_check() {
 }
 
 function select_figure(random_type) {
-    const figures_set = ConstData.figures_6;
+    const figures_set = current_game.figures;
 
     if (random_type == 0) {
         return figures_set[Utils.randomInt(0, figures_set.length - 1)];
@@ -308,9 +308,10 @@ function action_offset_figure(offsetX) {
     return false;
 }
 
-export function start(default_period=1000, period_level_div=1.05, random_type=1, ghost_type=2) {
+export function start(figures, default_period=1000, period_level_div=1.05, random_type=1, ghost_type=2) {
     current_game = {};
     current_game.ghost_type = ghost_type;
+    current_game.figures = figures ?? ConstData.figures_4;
 
     if (random_type > 0) {
         current_game.bag = [];

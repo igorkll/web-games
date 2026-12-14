@@ -2,6 +2,7 @@ import * as Main from './Main.js';
 import * as Storage from './Storage.js';
 import * as Consts from './Consts.js';
 import * as FallingGame from './FallingGame.js';
+import * as ConstData from './ConstData.js';
 
 const game_zone = document.getElementById("game-zone");
 const game_control_pad = document.getElementById("game-control-pad");
@@ -36,7 +37,8 @@ function realStart() {
     
     const storage = Storage.getStorage();
     const difcl_level = Consts.DIFCL_LEVELS[storage.selected_difcl_level ?? Consts.DEF_SELECTED_DIFCL_LEVEL];
-    game_funcs_tbl = FallingGame.start(difcl_level.default_period, difcl_level.period_level_div, storage.selected_random_type ?? Consts.DEF_SELECTED_RANDOM_TYPE, storage.selected_ghost_type ?? Consts.DEF_SELECTED_GHOST_TYPE);
+    const figures = [...ConstData.figures_2, ...ConstData.figures_2a];
+    game_funcs_tbl = FallingGame.start(figures, difcl_level.default_period, difcl_level.period_level_div, storage.selected_random_type ?? Consts.DEF_SELECTED_RANDOM_TYPE, storage.selected_ghost_type ?? Consts.DEF_SELECTED_GHOST_TYPE);
 }
 
 function realStop() {
