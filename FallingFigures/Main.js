@@ -196,7 +196,7 @@ document.addEventListener('contextmenu', (e) => {
 // --------------------------------------------
 
 const all_figures_set = ["figures_1", "figures_2", "figures_2a", "figures_3", "figures_3a", "figures_4", "figures_5", "figures_6", "figures_7"];
-let figures_set_buttons = [];
+const figures_set_buttons = [];
 for (const figure_set of all_figures_set) {
     const figure_set_button = document.getElementById(figure_set);
     figure_set_button.addEventListener("click", () => {
