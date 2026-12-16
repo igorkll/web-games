@@ -101,10 +101,29 @@
     align-self: center;
 }
 
+.zone-2x2 {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+}
+
+.zone-3x3 {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+}
+
+.zone-4x4 {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+}
+
 .game-block {
     background-color: #ffffff53;
     border-radius: 25%;
     position: relative;
+}
+
+.game-block.nalpha {
+    background-color: #aaaaaa;
 }
 
 .game-block-used {

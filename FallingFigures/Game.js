@@ -23,8 +23,6 @@ export const game_buttons = {
 };
 
 function updateGameArrayBlocks() {
-    if (!game_array) return;
-
     document.querySelectorAll('.game-block').forEach(el => {
         el.style.width = el.offsetHeight + 'px';
         el.style.border = `${el.offsetHeight / 10}px solid #2e2e2e93`;
@@ -163,8 +161,10 @@ export function gameover() {
 }
 
 export function openPauseWindow() {
-    game_pause.classList.add("selected");
-    game_modal_bg.classList.add("selected");
+    if (game_funcs_tbl) {
+        game_pause.classList.add("selected");
+        game_modal_bg.classList.add("selected");
+    }
     pause();
 }
 
@@ -243,3 +243,5 @@ bindKeyboardButton("ArrowLeft", "left");
 bindKeyboardButton("ArrowRight", "right");
 bindKeyboardButton("Space", "action1");
 bindKeyboardButton("Enter", "action1");
+
+updateGameArrayBlocks();
