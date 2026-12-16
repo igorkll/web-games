@@ -13,14 +13,19 @@ function print_game_array() {
         }
     }
 
-    const figure_size = current_game.figure.length;
+    let figure = current_game.figure;
+    if (current_game.figure_blinking) {
+        figure = dot_paint_figure(figure, figure.def_colors, current_game.figure_blinking_pattern_offset);
+    }
+
+    const figure_size = figure.length;
     for (let iy = 0; iy < figure_size; iy++) {
         for (let ix = 0; ix < figure_size; ix++) {
-            if (current_game.figure[iy][ix]) {
+            if (figure[iy][ix]) {
                 const tix = ix + current_game.figure_x;
                 const tiy = iy + current_game.figure_y;
                 if (tix >= 0 && tiy >= 0 && tix < Game.game_size_x && tiy < Game.game_size_y) {
-                    Game.game_array[tiy][tix].style.backgroundColor = current_game.figure[iy][ix];
+                    Game.game_array[tiy][tix].style.backgroundColor = figure[iy][ix];
                 }
             }
         }
@@ -198,15 +203,14 @@ function select_color() {
     return [colors_set[index], colors_set[index+1]];
 }
 
-function random_paint_figure(figure) {
-    const colors = select_color();
+function dot_paint_figure(figure, colors, offset_pattern=0) {
     const figure_size = figure.length;
     const cloned_figure = structuredClone(figure);
 
     for (let iy = 0; iy < figure_size; iy++) {
         for (let ix = 0; ix < figure_size; ix++) {
             if (figure[iy][ix]) {
-                const color_index = (ix + iy) % 2;
+                const color_index = (ix + iy + offset_pattern) % 2;
                 cloned_figure[iy][ix] = colors[color_index];
             }
         }
@@ -301,6 +305,7 @@ function fall_figure(reselect_figure_cb) {
             }
         }
         if (check) {
+            console.log("disable dot penetration");
             current_game.figure_penetrating = false;
         }
     }
@@ -345,6 +350,7 @@ export function start(figures, figures_mt, default_period=1000, period_level_div
     current_game.ghost_type = ghost_type;
     current_game.figures = figures ?? ConstData.figures_4;
     current_game.figures_mt = figures_mt ?? [ConstData.figures_4];
+    current_game.figure_blinking_pattern_offset = 0;
 
     if (random_type > 0) {
         current_game.bag = [];
@@ -361,9 +367,11 @@ export function start(figures, figures_mt, default_period=1000, period_level_div
     const raw_figure_select = () => {
         while (true) {
             let rotate = Utils.randomInt(0, 3);
-            let figure = rotate_figure(random_paint_figure(select_figure(random_type)), rotate);
+            let def_colors = select_color();
+            let figure = rotate_figure(dot_paint_figure(select_figure(random_type), def_colors), rotate);
             let dimensions = get_figure_dimensions(figure);
             if (dimensions[2] <= Game.game_size_x) {
+                figure.def_colors = def_colors;
                 return figure;
             }
         }
@@ -376,8 +384,10 @@ export function start(figures, figures_mt, default_period=1000, period_level_div
         current_game.figure_x = Utils.randomInt(0, Game.game_size_x - dimensions[2]) - dimensions[0];
         current_game.figure_y = 1 - dimensions[1] - dimensions[3];
         current_game.figure = current_game.next_figure;
+        
         current_game.figure_penetrating = dimensions[2] == 1 && dimensions[3] == 1;
         current_game.figure_penetrating_disable_prepair = false;
+        current_game.figure_blinking = current_game.figure_penetrating;
 
         current_game.next_figure = raw_figure_select();
     };
@@ -426,6 +436,14 @@ export function start(figures, figures_mt, default_period=1000, period_level_div
 
     timerId = setInterval(timer_cb, current_period);
 
+    function animTimerCb() {
+        current_game.figure_blinking_pattern_offset = current_game.figure_blinking_pattern_offset + 1;
+        print_game_array();
+    }
+
+    const animTimerInterval = 100;
+    let animTimerId = setInterval(animTimerCb, animTimerInterval);
+
     let old_game_buttons = null;
     let left_press_ms = -1;
     let first_left_press_ms = -1;
@@ -438,6 +456,10 @@ export function start(figures, figures_mt, default_period=1000, period_level_div
                 clearInterval(timerId);
                 timerId = null;
             }
+            if (animTimerId) {
+                clearInterval(animTimerId);
+                animTimerId = null;
+            }
             current_game = null;
         },
         pause: () => {
@@ -446,11 +468,18 @@ export function start(figures, figures_mt, default_period=1000, period_level_div
                 clearInterval(timerId);
                 timerId = null;
             }
+            if (animTimerId) {
+                clearInterval(animTimerId);
+                animTimerId = null;
+            }
         },
         unpause: () => {
             if (!current_game) return;
             if (!timerId) {
                 timer_restart();
+            }
+            if (!animTimerId) {
+                animTimerId = setInterval(animTimerCb, animTimerInterval);
             }
         },
         control_update: () => {
