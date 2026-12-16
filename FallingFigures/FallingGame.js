@@ -246,19 +246,18 @@ function check_figure_collision(x, y, figure) {
                 const checkX = ix + x;
                 const checkY = iy + y;
 
-                let collide = false;
                 if (checkX >= 0 && checkY >= 0 && checkX < Game.game_size_x && checkY < Game.game_size_y) {
-                    collide = is_pixel(checkX, checkY);
-                } else if (checkY >= Game.game_size_y || checkX < 0 || checkX >= Game.game_size_x) {
-                    collide = true;
+                    if (is_pixel(checkX, checkY)) return 1;
+                } else if (checkX < 0 || checkX >= Game.game_size_x) {
+                    return 2;
+                } else if (checkY >= Game.game_size_y) {
+                    return 3;
                 }
-
-                if (collide) return true;
             }
         }
     }
 
-    return false;
+    return 0;
 }
 
 function gameover() {
@@ -287,10 +286,40 @@ function weld_figure(reselect_figure_cb) {
 }
 
 function fall_figure(reselect_figure_cb) {
-    if (check_figure_collision(current_game.figure_x, current_game.figure_y + 1, current_game.figure)) {
-        weld_figure(reselect_figure_cb);
+    const collision = check_figure_collision(current_game.figure_x, current_game.figure_y + 1, current_game.figure);
+
+    if (collision == 1) {
+        let dimensions = get_figure_dimensions(current_game.next_figure);
+        let px = current_game.figure_x + dimensions[0];
+        let py = current_game.figure_y + dimensions[1];
+
+        let check = true;
+        for (let iy = py + 1; iy < Game.game_size_y; iy++) {
+            if (!is_pixel(px, iy)) {
+                check = false;
+                break;
+            }
+        }
+        if (check) {
+            current_game.figure_penetrating = false;
+        }
+    }
+    
+    let weldFlag = false;
+    if ((collision && !current_game.figure_penetrating) || collision == 3) {
+        weldFlag = true;
     } else {
         current_game.figure_y++;
+    }
+
+    if (collision == 1) {
+        current_game.figure_penetrating_disable_prepair = true;
+    } else if (current_game.figure_penetrating_disable_prepair) {
+        current_game.figure_penetrating = false;
+    }
+
+    if (weldFlag) {
+        weld_figure(reselect_figure_cb);
     }
 }
 
@@ -347,6 +376,8 @@ export function start(figures, figures_mt, default_period=1000, period_level_div
         current_game.figure_x = Utils.randomInt(0, Game.game_size_x - dimensions[2]) - dimensions[0];
         current_game.figure_y = 1 - dimensions[1] - dimensions[3];
         current_game.figure = current_game.next_figure;
+        current_game.figure_penetrating = dimensions[2] == 1 && dimensions[3] == 1;
+        current_game.figure_penetrating_disable_prepair = false;
 
         current_game.next_figure = raw_figure_select();
     };
