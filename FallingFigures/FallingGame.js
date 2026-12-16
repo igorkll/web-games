@@ -293,7 +293,7 @@ function fall_figure(reselect_figure_cb) {
     const collision = check_figure_collision(current_game.figure_x, current_game.figure_y + 1, current_game.figure);
 
     if (collision == 1) {
-        let dimensions = get_figure_dimensions(current_game.next_figure);
+        let dimensions = get_figure_dimensions(current_game.figure);
         let px = current_game.figure_x + dimensions[0];
         let py = current_game.figure_y + dimensions[1];
 
@@ -305,7 +305,6 @@ function fall_figure(reselect_figure_cb) {
             }
         }
         if (check) {
-            console.log("disable dot penetration");
             current_game.figure_penetrating = false;
         }
     }
