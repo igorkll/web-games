@@ -156,10 +156,15 @@ export function setMusicVolume(volume) {
 
 export function selectMusic(path) {
     musicStarted = true;
-    audio.src = path;
-    setMusicVolume(Settings.calcMusicVolume(Storage.getStorage()));
-    audio.load();
-    audio.play();
+    if (path) {
+        audio.src = path;
+        setMusicVolume(Settings.calcMusicVolume(Storage.getStorage()));
+        audio.load();
+        audio.play();
+    } else {
+        audio.src = '';
+        audio.pause();
+    }
 }
 
 selectBackground(BackgroundList.list[default_selected_background].url, true);
