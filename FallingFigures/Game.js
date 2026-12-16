@@ -162,6 +162,12 @@ export function gameover() {
     realStop();
 }
 
+export function openPauseWindow() {
+    game_pause.classList.add("selected");
+    game_modal_bg.classList.add("selected");
+    pause();
+}
+
 document.querySelectorAll(".goto-menu").forEach(el => el.addEventListener("click", stop));
 
 document.querySelectorAll(".pause-continue").forEach(el => el.addEventListener("click", () => {
@@ -172,12 +178,7 @@ document.querySelectorAll(".pause-continue").forEach(el => el.addEventListener("
     unpause();
 }));
 
-document.getElementById("pause-game").addEventListener("click", () => {
-    game_pause.classList.add("selected");
-    game_modal_bg.classList.add("selected");
-
-    pause();
-});
+document.getElementById("pause-game").addEventListener("click", openPauseWindow);
 
 document.getElementById("open-exit-modal").addEventListener("click", () => {
     game_exit_modal.classList.add("selected");

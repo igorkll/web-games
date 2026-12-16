@@ -167,6 +167,26 @@ export function selectMusic(path) {
     }
 }
 
+export function userLeave() {
+    if (audio) audio.pause();
+    Game.openPauseWindow();
+}
+
+export function userBack() {
+    if (audio) audio.play();
+}
+
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+        userLeave();
+    } else {
+        userBack();   
+    }
+});
+
+window.addEventListener('blur', userLeave);
+window.addEventListener('focus', userBack);
+
 selectBackground(BackgroundList.list[default_selected_background].url, true);
 
 document.addEventListener("click", () => {
