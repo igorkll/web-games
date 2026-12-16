@@ -136,6 +136,7 @@ function rotate_figure(figure, times = 1) {
         );
     }
 
+    result.def_colors = figure.def_colors;
     return result;
 }
 
