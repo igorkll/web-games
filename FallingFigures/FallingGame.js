@@ -350,10 +350,7 @@ export function start(figures, figures_mt, default_period=1000, period_level_div
     current_game.figures = figures ?? ConstData.figures_4;
     current_game.figures_mt = figures_mt ?? [ConstData.figures_4];
     current_game.figure_blinking_pattern_offset = 0;
-
-    if (random_type > 0) {
-        current_game.bag = [];
-    }
+    current_game.bag = [];
 
     current_game.raw_game_array = [];
     for (let iy = 0; iy < Game.game_size_y; iy++) {
