@@ -203,7 +203,7 @@ document.getElementById("start-game").addEventListener("click", () => {
     Game.start();
 });
 
-document.getElementById("main-settings-reset").addEventListener("click", () => {
+const reset_settings = () => {
     const settings = Storage.getStorage();
     settings.selected_background = Consts.DEF_SELECTED_BACKGROUND;
     settings.selected_music = Consts.DEF_SELECTED_MUSIC;
@@ -213,6 +213,16 @@ document.getElementById("main-settings-reset").addEventListener("click", () => {
     settings.selected_game_size = Consts.DEF_SELECTED_GAME_SIZE;
     settings.figures_sets = structuredClone(Consts.FIGURES_SETS_DEFAULT_ENABLED);
     Storage.setStorage(settings);
+};
+
+if (!_settings.settings_reseted) {
+    _settings.settings_reseted = true;
+    Storage.setStorage(_settings);
+    reset_settings();
+}
+
+document.getElementById("main-settings-reset").addEventListener("click", () => {
+    reset_settings();
 
     fillSelecterSelect(selecterBackground, settings.selected_background);
     fillSelecterSelect(selecterMusic, settings.selected_music);
