@@ -211,6 +211,8 @@ document.getElementById("fullscreen-game").addEventListener("click", () => {
 });
 
 document.getElementById("start-game").addEventListener("click", () => {
+    const settings = Storage.getStorage();
+    
     if (settings.auto_fullscreen && !document.fullscreenElement) {
         document.documentElement.requestFullscreen();
     }

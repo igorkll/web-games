@@ -60,3 +60,13 @@ document.getElementById("goto-settings").addEventListener("click", () => {
 document.getElementById("settings-done").addEventListener("click", () => {
     Main.selectScene("scene-main");
 });
+
+const auto_fullscreen = document.getElementById("menu-auto-fullscreen");
+
+document.getElementById("reset-settings").addEventListener("click", () => {
+    const storage = Storage.getStorage();
+    storage.auto_fullscreen = true;
+    Storage.setStorage(storage);
+
+    auto_fullscreen.checked = storage.auto_fullscreen;
+});
