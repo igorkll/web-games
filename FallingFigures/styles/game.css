@@ -45,6 +45,7 @@
     border-radius: 10px;
     border: 2px solid #ffffff93;
     padding: 3px;
+    gap: 3px;
 
     height: 5vh;
 }
@@ -76,7 +77,7 @@
     text-shadow: 0px 0px 2px #9a9a9a;
 
     background-color: #ffffff;
-    border: 2px solid #3b3b3b93;
+    border: 2px solid #92929293;
     border-radius: 5px;
 
     cursor: pointer;

@@ -191,11 +191,14 @@ window.addEventListener('focus', userBack);
 
 selectBackground(BackgroundList.list[default_selected_background].url, true);
 
-document.addEventListener("click", () => {
+function startMusic() {
     if (!musicStarted) {
         selectMusic(MusicList.list[Storage.getStorage().selected_music].url);
     }
-});
+}
+
+document.addEventListener("click", startMusic);
+
 auto_fullscreen.addEventListener("change", (event) => {
     const settings = Storage.getStorage();
     settings.auto_fullscreen = event.target.checked;
@@ -210,14 +213,24 @@ document.getElementById("fullscreen-game").addEventListener("click", () => {
     }
 });
 
+let lockStartButton = false;
 document.getElementById("start-game").addEventListener("click", () => {
-    const settings = Storage.getStorage();
-    
-    if (settings.auto_fullscreen && !document.fullscreenElement) {
-        document.documentElement.requestFullscreen();
-    }
-    
-    Game.start();
+    if (lockStartButton) return;
+    lockStartButton = true;
+
+    startMusic();
+
+    setTimeout(() => {
+        lockStartButton = false;
+
+        const settings = Storage.getStorage();
+        
+        if (settings.auto_fullscreen && !document.fullscreenElement) {
+            document.documentElement.requestFullscreen();
+        }
+        
+        Game.start();
+    }, 100);
 });
 
 const reset_settings = () => {
