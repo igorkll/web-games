@@ -286,11 +286,6 @@ for (const figure_set of all_figures_set) {
     figures_set_buttons.push(figure_set_button);
 }
 
-if (!_settings.figures_sets) {
-    _settings.figures_sets = structuredClone(Consts.FIGURES_SETS_DEFAULT_ENABLED);
-    Storage.setStorage(_settings);
-}
-
 function updateEnabledFiguresSets() {
     const settings = Storage.getStorage();
 
