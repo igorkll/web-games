@@ -205,12 +205,19 @@ auto_fullscreen.addEventListener("change", (event) => {
     Storage.setStorage(settings);
 });
 
-document.getElementById("fullscreen-game").addEventListener("click", () => {
-      if (!document.fullscreenElement) {
+const sceneGame = document.getElementById("scene-game")
+function toggleFullscreenMode(state) {
+    if (state) {
         document.documentElement.requestFullscreen();
+        sceneGame.classList.add("game-fullscreen-padding-top");
     } else {
         document.exitFullscreen();
+        sceneGame.classList.remove("game-fullscreen-padding-top");
     }
+}
+
+document.getElementById("fullscreen-game").addEventListener("click", () => {
+    toggleFullscreenMode(!document.fullscreenElement);
 });
 
 let lockStartButton = false;
@@ -226,7 +233,7 @@ document.getElementById("start-game").addEventListener("click", () => {
         const settings = Storage.getStorage();
         
         if (settings.auto_fullscreen && !document.fullscreenElement) {
-            document.documentElement.requestFullscreen();
+            toggleFullscreenMode(true);
         }
         
         Game.start();

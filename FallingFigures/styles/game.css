@@ -20,6 +20,10 @@
     transition: opacity 0.5s linear;
 }
 
+.game-fullscreen-padding-top {
+    padding-top: calc(env(safe-area-inset-top) + 55px);
+}
+
 .game-zone-visual {
     display: flex;
     flex-direction: column;
