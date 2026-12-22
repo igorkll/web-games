@@ -21,7 +21,7 @@
 }
 
 .game-fullscreen-padding-top {
-    padding-top: calc(env(safe-area-inset-top) + 55px);
+    padding-top: calc(env(safe-area-inset-top) + 15px);
 }
 
 .game-zone-visual {
