@@ -2,6 +2,7 @@ import * as Main from './Main.js';
 import * as Storage from './Storage.js';
 import * as Consts from './Consts.js';
 import * as FallingGame from './FallingGame.js';
+import * as LongWorm from './LongWorm.js';
 import * as ConstData from './ConstData.js';
 
 const game_zone = document.getElementById("game-zone");
@@ -35,7 +36,7 @@ function realStart() {
     if (game_funcs_tbl) return;
     
     const storage = Storage.getStorage();
-    const difcl_level = Consts.DIFCL_LEVELS[storage.selected_difcl_level ?? Consts.DEF_SELECTED_DIFCL_LEVEL];
+    const difcl_level = Consts.DIFCL_LEVELS[storage.selected_difcl_level];
     const figures = [];
     const figures_mt = [];
 
@@ -47,7 +48,7 @@ function realStart() {
         }
     }
 
-    game_funcs_tbl = FallingGame.start(figures, figures_mt, difcl_level.default_period, difcl_level.period_level_div, storage.selected_random_type ?? Consts.DEF_SELECTED_RANDOM_TYPE, storage.selected_ghost_type ?? Consts.DEF_SELECTED_GHOST_TYPE);
+    game_funcs_tbl = FallingGame.start(figures, figures_mt, difcl_level.default_period, difcl_level.period_level_div, storage.selected_random_type, storage.selected_ghost_type);
 }
 
 function realStop() {

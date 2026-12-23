@@ -95,9 +95,70 @@ const selecterDifclLevel = document.getElementById("selecter-difcl-level");
 const selecterGameSize = document.getElementById("selecter-game-size");
 const auto_fullscreen = document.getElementById("menu-auto-fullscreen");
 
-const _settings = Storage.getStorage();
-const default_selected_background = _settings.selected_background ?? Consts.DEF_SELECTED_BACKGROUND;
-const default_selected_music = _settings.selected_music ?? Consts.DEF_SELECTED_MUSIC;
+let _settings = Storage.getStorage();
+
+const reset_settings = () => {
+    const settings = Storage.getStorage();
+    settings.settings_version = Consts.SETTINGS_VERSION;
+    settings.first_start = true;
+    
+    settings.auto_fullscreen = true;
+    settings.figures_sets = structuredClone(Consts.FIGURES_SETS_DEFAULT_ENABLED);
+
+    settings.selected_background = Consts.DEF_SELECTED_BACKGROUND;
+    settings.selected_music = Consts.DEF_SELECTED_MUSIC;
+    settings.selected_random_type = Consts.DEF_SELECTED_RANDOM_TYPE;
+    settings.selected_ghost_type = Consts.DEF_SELECTED_GHOST_TYPE;
+    settings.selected_difcl_level = Consts.DEF_SELECTED_DIFCL_LEVEL;
+    settings.selected_game_size = Consts.DEF_SELECTED_GAME_SIZE;
+    settings.current_game = Consts.DEFAULT_GAME_ENABLED;
+
+    Storage.setStorage(settings);
+    return settings;
+};
+
+const update_settings = () => {
+    const settings = Storage.getStorage();
+    if (!settings.first_start) {
+        reset_settings();
+        return;
+    }
+
+    settings.settings_version = Consts.SETTINGS_VERSION;
+    
+    settings.selected_background = settings.selected_background ?? Consts.DEF_SELECTED_BACKGROUND;
+    settings.selected_music = settings.selected_music ?? Consts.DEF_SELECTED_MUSIC;
+    settings.selected_random_type = settings.selected_random_type ?? Consts.DEF_SELECTED_RANDOM_TYPE;
+    settings.selected_ghost_type = settings.selected_ghost_type ?? Consts.DEF_SELECTED_GHOST_TYPE;
+    settings.selected_difcl_level = settings.selected_difcl_level ?? Consts.DEF_SELECTED_DIFCL_LEVEL;
+    settings.selected_game_size = settings.selected_game_size ?? Consts.DEF_SELECTED_GAME_SIZE;
+    settings.current_game = settings.current_game ?? Consts.DEFAULT_GAME_ENABLED;
+
+    Storage.setStorage(settings);
+    return settings;
+};
+
+const update_ui_settings = (initial=false) => {
+    const settings = Storage.getStorage();
+
+    fillSelecterSelect(selecterBackground, settings.selected_background);
+    fillSelecterSelect(selecterMusic, settings.selected_music);
+    fillSelecterSelect(selecterRndType, settings.selected_random_type);
+    fillSelecterSelect(selecterGhostType, settings.selected_ghost_type);
+    fillSelecterSelect(selecterDifclLevel, settings.selected_difcl_level);
+    fillSelecterSelect(selecterGameSize, settings.selected_game_size);
+    selectGame(settings.current_game);
+
+    auto_fullscreen.checked = settings.auto_fullscreen;
+
+    selectBackground(BackgroundList.list[settings.selected_background].url, initial);
+    if (!initial) selectMusic(MusicList.list[settings.selected_music].url);
+    updateEnabledFiguresSets();
+}
+
+if (_settings.settings_version != Consts.SETTINGS_VERSION) {
+    _settings = update_settings();
+}
 
 fillSelecter(selecterBackground, BackgroundList.list, (selectedElement, index) => {
     const local_settings = Storage.getStorage();
@@ -138,14 +199,6 @@ bindSelecter(selecterGameSize, (selectedElement, index) => {
     local_settings.selected_game_size = index;
     Storage.setStorage(local_settings);
 });
-
-fillSelecterSelect(selecterBackground, default_selected_background);
-fillSelecterSelect(selecterMusic, default_selected_music);
-fillSelecterSelect(selecterRndType, _settings.selected_random_type ?? Consts.DEF_SELECTED_RANDOM_TYPE);
-fillSelecterSelect(selecterGhostType, _settings.selected_ghost_type ?? Consts.DEF_SELECTED_GHOST_TYPE);
-fillSelecterSelect(selecterDifclLevel, _settings.selected_difcl_level ?? Consts.DEF_SELECTED_DIFCL_LEVEL);
-fillSelecterSelect(selecterGameSize, _settings.selected_game_size ?? Consts.DEF_SELECTED_GAME_SIZE);
-auto_fullscreen.checked = _settings.auto_fullscreen ?? true;
 
 const audio = new Audio();
 audio.loop = true;
@@ -188,8 +241,6 @@ document.addEventListener('visibilitychange', () => {
 
 window.addEventListener('blur', userLeave);
 window.addEventListener('focus', userBack);
-
-selectBackground(BackgroundList.list[default_selected_background].url, true);
 
 function startMusic() {
     if (!musicStarted) {
@@ -240,43 +291,35 @@ document.getElementById("start-game").addEventListener("click", () => {
     }, 100);
 });
 
-const reset_settings = () => {
-    const settings = Storage.getStorage();
-    settings.selected_background = Consts.DEF_SELECTED_BACKGROUND;
-    settings.selected_music = Consts.DEF_SELECTED_MUSIC;
-    settings.selected_random_type = Consts.DEF_SELECTED_RANDOM_TYPE;
-    settings.selected_ghost_type = Consts.DEF_SELECTED_GHOST_TYPE;
-    settings.selected_difcl_level = Consts.DEF_SELECTED_DIFCL_LEVEL;
-    settings.selected_game_size = Consts.DEF_SELECTED_GAME_SIZE;
-    settings.auto_fullscreen = true;
-    settings.figures_sets = structuredClone(Consts.FIGURES_SETS_DEFAULT_ENABLED);
-    Storage.setStorage(settings);
-};
-
-if (!_settings.settings_reseted) {
-    _settings.settings_reseted = true;
-    Storage.setStorage(_settings);
-    reset_settings();
-}
-
 document.getElementById("main-settings-reset").addEventListener("click", () => {
     reset_settings();
-
-    const settings = Storage.getStorage();
-
-    fillSelecterSelect(selecterBackground, settings.selected_background);
-    fillSelecterSelect(selecterMusic, settings.selected_music);
-    fillSelecterSelect(selecterRndType, settings.selected_random_type);
-    fillSelecterSelect(selecterGhostType, settings.selected_ghost_type);
-    fillSelecterSelect(selecterDifclLevel, settings.selected_difcl_level);
-    fillSelecterSelect(selecterGameSize, settings.selected_game_size);
-
-    auto_fullscreen.checked = settings.auto_fullscreen;
-
-    selectBackground(BackgroundList.list[settings.selected_background].url);
-    selectMusic(MusicList.list[settings.selected_music].url);
-    updateEnabledFiguresSets();
+    update_ui_settings();
 });
+
+const menu_title = document.getElementById("menu-title");
+
+function setTitle(title) {
+    document.title = title;
+    menu_title.textContent = title;
+}
+
+function selectGame(index) {
+    setTitle(Consts.GAMES_LIST[index]);
+}
+
+function switchGame(offset) {
+    const local_settings = Storage.getStorage();
+    local_settings.current_game += offset;
+    if (local_settings.current_game < 0) local_settings.current_game = Consts.GAMES_LIST.length - 1;
+    else if (local_settings.current_game >= Consts.GAMES_LIST.length) local_settings.current_game = 0;
+    Storage.setStorage(local_settings);
+    selectGame(local_settings.current_game);
+}
+
+document.getElementById("game-prev").addEventListener("click", () => switchGame(-1));
+document.getElementById("game-next").addEventListener("click", () => switchGame(1));
+
+// --------------------------------------------
 
 document.addEventListener('contextmenu', (e) => {
     e.preventDefault();
@@ -318,5 +361,6 @@ function updateEnabledFiguresSets() {
     }
 }
 
-updateEnabledFiguresSets();
+// --------------------------------------------
 
+update_ui_settings(true);

@@ -63,3 +63,7 @@ export const COLOR_GHOST = "#fffffff1";
 
 export const FIGURES_SETS_DEFAULT_ENABLED = ["figures_4"];
 
+export const GAMES_LIST = ["Falling Figures", "Long Worm"];
+export const DEFAULT_GAME_ENABLED = 0;
+
+export const SETTINGS_VERSION = 0;

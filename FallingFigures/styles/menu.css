@@ -51,6 +51,16 @@
 .menu-title {
     text-align: center;
     text-shadow: 0px 0px 2px #000000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu-title-auto {
+    white-space: nowrap;
+    overflow: hidden;
+    font-size: min(25px, 4vw);
 }
 
 .menu-subtitle {
@@ -158,6 +168,11 @@
 .menu-any-button:active {
     color: #3e3e3e;
     background-color: #919191;
+}
+
+.menu-box-button {
+    aspect-ratio: 1 / 1;
+    height: 100%;
 }
 
 .menu-main-button {
