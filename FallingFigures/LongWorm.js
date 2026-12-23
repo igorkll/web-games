@@ -204,7 +204,7 @@ function game_process() {
     if (!multibreak) gamewin();
 }
 
-export function start(default_period=1000, period_level_div=1.05, eat_count=412) {
+export function start(default_period=1000, period_level_div=1.05, eat_count=2) {
     current_game = {};
     current_game.blinking_pattern_offset = 0;
     current_game.direction = 0;
