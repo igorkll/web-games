@@ -185,13 +185,7 @@ export function start(default_period=1000, period_level_div=1.05, eat_count=2) {
     };
 
     const timer_restart = () => {
-        if (Game.game_buttons.down) {
-            change_timer_period(current_period / Consts.SPEED_UP_GAME_BOOST);
-            return true;
-        } else {
-            change_timer_period(current_period);
-        }
-        return false;
+        change_timer_period(current_period);
     };
 
     const div_timer_period = () => {
@@ -214,6 +208,15 @@ export function start(default_period=1000, period_level_div=1.05, eat_count=2) {
 
     const animTimerInterval = 100;
     let animTimerId = setInterval(animTimerCb, animTimerInterval);
+    
+    const sides = ["up", "right", "down", "left"];
+    const uptimes = {};
+
+    for (const key of sides) {
+        uptimes[key] = [-1, -1];
+    }
+
+    let old_game_buttons = null;
     
     return {
         close: () => {
@@ -249,6 +252,31 @@ export function start(default_period=1000, period_level_div=1.05, eat_count=2) {
             }
         },
         control_update: () => {
+            if (!current_game) return;
+            if (!old_game_buttons) old_game_buttons = {...Game.game_buttons};
+
+            const uptime_ms = performance.now();
+
+            let index = 0;
+            for (const key of sides) {
+                if (!Game.game_buttons[key]) {
+                    uptimes[key][0] = -1;
+                    uptimes[key][1] = -1;
+                }
+
+                if ((Game.game_buttons[key] && !old_game_buttons[key]) || (uptimes[key][1] >= 0 && uptime_ms - uptimes[key][0] >= Consts.AUTOPRESS_DELAY_MS && uptime_ms - uptimes[key][1] >= Consts.AUTOPRESS_PERIOD_MS)) {
+                    timer_restart();
+                    if (uptimes[key][0] < 0) uptimes[key][0] = uptime_ms;
+                    uptimes[key][1] = uptime_ms;
+                    Effects.playSound("click");
+                    current_game.direction = index;
+                    timer_cb();
+                }
+
+                index++;
+            }
+
+            old_game_buttons = {...Game.game_buttons};
         }
     };
 }
