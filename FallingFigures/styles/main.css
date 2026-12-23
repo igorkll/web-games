@@ -26,6 +26,12 @@ html, body {
     font-family: "Sevenish";
 }
 
+@media (max-width: 320px) {
+    html, body {
+        font-size: 20px;
+    }
+}
+
 img {
     -webkit-user-drag: none;
 }

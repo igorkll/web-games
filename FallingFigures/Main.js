@@ -103,7 +103,6 @@ const reset_settings = () => {
     settings.settings_version = Consts.SETTINGS_VERSION;
     settings.first_start = true;
     
-    settings.auto_fullscreen = true;
     settings.figures_sets = structuredClone(Consts.FIGURES_SETS_DEFAULT_ENABLED);
     
     settings.current_game = Consts.DEFAULT_GAME_ENABLED;

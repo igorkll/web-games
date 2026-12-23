@@ -248,3 +248,33 @@
     left: 0;
     right: 0;
 }
+
+@media (max-width: 320px) {
+    .menu-any-button {
+        font-size: 15px;
+    }
+
+    .menu-subtitle {
+        font-size: 15px;
+    }
+
+    .menu-selecter-item {
+        font-size: 15px;
+    }
+
+    .menu-hor-box-4 {
+        gap: 5px;
+    }
+
+    .menu-hor-box-3 {
+        gap: 5px;
+    }
+
+    .menu-hor-cen-box {
+        gap: 5px;
+    }
+
+    .menu-hor-box {
+        gap: 5px;
+    }
+}
