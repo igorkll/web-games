@@ -164,6 +164,7 @@ function game_process(div_timer_period) {
 
         case SUPER_EAT_ID:
             Game.game_array[new_head_pos_y][new_head_pos_x].classList.remove("game-block-light");
+            current_game.current_super_eat_count--;
             current_game.eated += super_eat_add;
             addScore(super_eat_add);
             div_timer_period();
@@ -275,6 +276,13 @@ export function start(default_period=1000, period_level_div=1.05, eat_count=2) {
     };
 
     timer_cb = () => {
+        if (current_game.spawn_super_eat) {
+            if (current_game.current_super_eat_count < current_game.max_super_eat_count) {
+                current_game.current_super_eat_count++;
+                spawn_eat(true);
+            }
+            current_game.spawn_super_eat = false;
+        }
         game_process(div_timer_period);
         print_game_array();
     };
@@ -286,8 +294,18 @@ export function start(default_period=1000, period_level_div=1.05, eat_count=2) {
         print_game_array();
     }
 
+    let super_eat_rnd = 60;
+    function randomActionCb() {
+        if (Utils.randomInt(0, super_eat_rnd - 1) == 0) {
+            current_game.spawn_super_eat = true;
+        }
+    }
+
     const animTimerInterval = 100;
     let animTimerId = setInterval(animTimerCb, animTimerInterval);
+
+    const randomActionInterval = 1000;
+    let randomActionId = setInterval(randomActionCb, randomActionInterval);
     
     const sides = ["up", "right", "down", "left"];
     const uptimes = {};
@@ -309,6 +327,10 @@ export function start(default_period=1000, period_level_div=1.05, eat_count=2) {
                 clearInterval(animTimerId);
                 animTimerId = null;
             }
+            if (randomActionId) {
+                clearInterval(randomActionId);
+                randomActionId = null;
+            }
             current_game = null;
         },
         pause: () => {
@@ -321,6 +343,10 @@ export function start(default_period=1000, period_level_div=1.05, eat_count=2) {
                 clearInterval(animTimerId);
                 animTimerId = null;
             }
+            if (randomActionId) {
+                clearInterval(randomActionId);
+                randomActionId = null;
+            }
         },
         unpause: () => {
             if (!current_game) return;
@@ -329,6 +355,9 @@ export function start(default_period=1000, period_level_div=1.05, eat_count=2) {
             }
             if (!animTimerId) {
                 animTimerId = setInterval(animTimerCb, animTimerInterval);
+            }
+            if (!randomActionId) {
+                randomActionId = setInterval(randomActionCb, randomActionInterval);
             }
         },
         control_update: () => {
