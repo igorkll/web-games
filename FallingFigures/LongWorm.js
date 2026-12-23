@@ -36,11 +36,16 @@ function print_game_array() {
 
     for (let iy = 0; iy < Game.game_size_y; iy++) {
         for (let ix = 0; ix < Game.game_size_x; ix++) {
+            const id = current_game.raw_game_array[iy][ix];
             const el = Game.game_array[iy][ix];
             if (el.style.backgroundColor == "") {
                 el.classList.remove("game-block-used");
+                el.classList.remove("game-block-light");
             } else {
                 el.classList.add("game-block-used");
+                if (id == SUPER_EAT_ID) {
+                    el.classList.add("game-block-light");
+                }
             }
         }
     }
@@ -50,7 +55,7 @@ function spawn_eat(supereat=false) {
     let eat_id = supereat ? SUPER_EAT_ID : EAT_ID;
 
     let spawned = false;
-    for (let i = 0; i < 50; i++) {
+    for (let i = 0; i < 100; i++) {
         let ix = Utils.randomInt(0, Game.game_size_x - 1);
         let iy = Utils.randomInt(0, Game.game_size_y - 1);
         
@@ -86,7 +91,12 @@ function gamewin() {
     Game.gameover(true);
 }
 
-function game_process() {
+function addScore(score=1) {
+    Game.addScore(score);
+    Effects.playSound("line_burn");
+}
+
+function game_process(div_timer_period) {
     let head_pos_x;
     let head_pos_y;
 
@@ -148,10 +158,15 @@ function game_process() {
         case EAT_ID:
             spawn_eat_flag = true;
             current_game.eated++;
+            addScore();
+            div_timer_period();
             break;
 
         case SUPER_EAT_ID:
+            Game.game_array[new_head_pos_y][new_head_pos_x].classList.remove("game-block-light");
             current_game.eated += super_eat_add;
+            addScore(super_eat_add);
+            div_timer_period();
             break;
     }
 
@@ -209,6 +224,8 @@ export function start(default_period=1000, period_level_div=1.05, eat_count=2) {
     current_game.blinking_pattern_offset = 0;
     current_game.direction = 0;
     current_game.eated = 0;
+    current_game.current_super_eat_count = 0;
+    current_game.max_super_eat_count = 1;
     current_game.len = 3;
     current_game.leaky_walls = true;
     
@@ -258,7 +275,7 @@ export function start(default_period=1000, period_level_div=1.05, eat_count=2) {
     };
 
     timer_cb = () => {
-        game_process();
+        game_process(div_timer_period);
         print_game_array();
     };
 

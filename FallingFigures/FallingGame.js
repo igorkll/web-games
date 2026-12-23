@@ -34,10 +34,26 @@ function print_game_array() {
     for (let iy = 0; iy < Game.game_size_y; iy++) {
         for (let ix = 0; ix < Game.game_size_x; ix++) {
             const el = Game.game_array[iy][ix];
+            el.classList.remove("game-block-light");
             if (el.style.backgroundColor == "") {
                 el.classList.remove("game-block-used");
             } else {
                 el.classList.add("game-block-used");
+            }
+        }
+    }
+
+    if (current_game.figure_blinking) {
+        for (let iy = 0; iy < figure_size; iy++) {
+            for (let ix = 0; ix < figure_size; ix++) {
+                if (figure[iy][ix]) {
+                    const tix = ix + current_game.figure_x;
+                    const tiy = iy + current_game.figure_y;
+                    if (tix >= 0 && tiy >= 0 && tix < Game.game_size_x && tiy < Game.game_size_y) {
+                        const el = Game.game_array[tiy][tix];
+                        el.classList.add("game-block-light");
+                    }
+                }
             }
         }
     }

@@ -135,6 +135,11 @@
     box-shadow: 0px 0px 0.7vh rgba(0, 0, 0, 0.846);
 }
 
+.game-block-light {
+    box-shadow: 0px 0px 0.7vh 0.7vh rgba(255, 255, 255, 0.771);
+    z-index: 2;
+}
+
 .game-block-used::after {
     content: '';
 
