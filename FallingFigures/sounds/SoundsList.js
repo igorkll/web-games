@@ -5,5 +5,6 @@ export let list = {
     rotate: "./sounds/rotate.mp3",
     click: "./sounds/click.mp3",
     blocked: "./sounds/blocked.mp3",
-    weld: "./sounds/weld.mp3"
+    weld: "./sounds/weld.mp3",
+    win: "./sounds/win.mp3"
 };

@@ -81,6 +81,11 @@ function gameover() {
     Game.gameover();
 }
 
+function gamewin() {
+    Effects.playSound("win");
+    Game.gameover(true);
+}
+
 function game_process() {
     let head_pos_x;
     let head_pos_y;
@@ -183,6 +188,20 @@ function game_process() {
     if (spawn_eat_flag) {
         spawn_eat();
     }
+
+    let multibreak = false;
+    for (let iy = 0; iy < Game.game_size_y; iy++) {
+        for (let ix = 0; ix < Game.game_size_x; ix++) {
+            const id = current_game.raw_game_array[iy][ix];
+
+            if (id == EMPTY_ID || id == EAT_ID || id == SUPER_EAT_ID) {
+                multibreak = true;
+                break;
+            }
+        }
+        if (multibreak) break;
+    }
+    if (!multibreak) gamewin();
 }
 
 export function start(default_period=1000, period_level_div=1.05, eat_count=412) {

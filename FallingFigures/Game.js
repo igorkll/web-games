@@ -172,7 +172,15 @@ export function addScore(add) {
     update_score_show();
 }
 
-export function gameover() {
+const gameover_text = document.getElementById("gameover-text");
+
+export function gameover(win=false) {
+    if (win) {
+        gameover_text.textContent = "WIN!";
+    } else {
+        gameover_text.textContent = "GAMEOVER";
+    }
+
     game_modal_bg.classList.add("selected");
     game_over.classList.add("selected");
     realStop();
