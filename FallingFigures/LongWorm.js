@@ -152,9 +152,11 @@ function game_process(div_timer_period) {
 
     switch (current_game.raw_game_array[new_head_pos_y][new_head_pos_x]) {
         case BODY_ID:
-            current_game.raw_game_array[new_head_pos_y][new_head_pos_x] = COLLISION_ID;
-            print_game_array();
-            gameover();
+            if (current_game.worm_levels[new_head_pos_y][new_head_pos_x] > 1) {
+                current_game.raw_game_array[new_head_pos_y][new_head_pos_x] = COLLISION_ID;
+                print_game_array();
+                gameover();
+            }
             break;
 
         case EAT_ID:
