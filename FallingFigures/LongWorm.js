@@ -11,9 +11,12 @@ const BODY_ID = 1;
 const HEAD_ID = 2;
 const EAT_ID = 3;
 const SUPER_EAT_ID = 4;
+const COLLISION_ID = 5;
 
 const super_eat_color2 = "#c100cf";
-const worm_colors = [null, "#089700", "#fce300", "#cf1c00", "#7c00cf"];
+const worm_colors = [null, "#089700", "#fce300", "#cf1c00", "#7c00cf", "#00f7ff"];
+
+const super_eat_add = 5;
 
 function print_game_array() {
     for (let iy = 0; iy < Game.game_size_y; iy++) {
@@ -110,6 +113,25 @@ function game_process() {
         return;
     }
 
+    let spawn_eat_flag = false;
+
+    switch (current_game.raw_game_array[new_head_pos_y][new_head_pos_x]) {
+        case BODY_ID:
+            current_game.raw_game_array[new_head_pos_y][new_head_pos_x] = COLLISION_ID;
+            print_game_array();
+            gameover();
+            break;
+
+        case EAT_ID:
+            spawn_eat_flag = true;
+            current_game.eated++;
+            break;
+
+        case SUPER_EAT_ID:
+            current_game.eated += super_eat_add;
+            break;
+    }
+
     let len_added = false;
     if (current_game.eated > 0) {
         current_game.eated--;
@@ -138,6 +160,10 @@ function game_process() {
                 }
             }
         }
+    }
+
+    if (spawn_eat_flag) {
+        spawn_eat();
     }
 }
 
