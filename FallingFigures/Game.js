@@ -55,7 +55,7 @@ function gameCreate() {
         }
 
         case 1: {
-            game_funcs_tbl = LongWorm.start(difcl_level.default_period, difcl_level.period_level_div);
+            game_funcs_tbl = LongWorm.start(difcl_level.default_period, difcl_level.period_level_div, storage.eat_count, storage.leaky_walls);
             break;
         }
     }

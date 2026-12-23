@@ -95,6 +95,8 @@ const selecterDifclLevel = document.getElementById("selecter-difcl-level");
 const selecterGameSize = document.getElementById("selecter-game-size");
 const auto_fullscreen = document.getElementById("menu-auto-fullscreen");
 const mirroring_enable = document.getElementById("menu-mirroring-enable");
+const leaky_walls = document.getElementById("menu-leaky-walls");
+const selecterEatCount = document.getElementById("selecter-eat-count");
 
 let _settings = Storage.getStorage();
 
@@ -113,6 +115,8 @@ const reset_settings = () => {
     settings.selected_difcl_level = Consts.DEF_SELECTED_DIFCL_LEVEL;
     settings.selected_game_size = Consts.DEF_SELECTED_GAME_SIZE;
     settings.selected_mirroring_enable = Consts.DEF_SELECTED_MIRRORING_ENABLE;
+    settings.leaky_walls = Consts.DEF_LEAKY_WALLS;
+    settings.eat_count = Consts.DEF_EAT_COUNT;
 
     Storage.setStorage(settings);
     return settings;
@@ -135,6 +139,8 @@ const update_settings = () => {
     settings.selected_difcl_level = settings.selected_difcl_level ?? Consts.DEF_SELECTED_DIFCL_LEVEL;
     settings.selected_game_size = settings.selected_game_size ?? Consts.DEF_SELECTED_GAME_SIZE;
     settings.selected_mirroring_enable = settings.selected_mirroring_enable ?? Consts.DEF_SELECTED_MIRRORING_ENABLE;
+    settings.leaky_walls = settings.leaky_walls ?? Consts.DEF_LEAKY_WALLS;
+    settings.eat_count = settings.eat_count ?? Consts.DEF_EAT_COUNT;
 
     Storage.setStorage(settings);
     return settings;
@@ -153,6 +159,9 @@ const update_ui_settings = (initial=false) => {
 
     auto_fullscreen.checked = settings.auto_fullscreen;
     mirroring_enable.checked = settings.selected_mirroring_enable;
+    leaky_walls.checked = settings.leaky_walls;
+
+    fillSelecterSelect(selecterEatCount, settings.eat_count - 1);
 
     selectBackground(BackgroundList.list[settings.selected_background].url, initial);
     if (!initial) selectMusic(MusicList.list[settings.selected_music].url);
@@ -200,6 +209,12 @@ fillSelecter(selecterDifclLevel, Consts.DIFCL_LEVELS, (selectedElement, index) =
 bindSelecter(selecterGameSize, (selectedElement, index) => {
     const local_settings = Storage.getStorage();
     local_settings.selected_game_size = index;
+    Storage.setStorage(local_settings);
+});
+
+bindSelecter(selecterEatCount, (selectedElement, index) => {
+    const local_settings = Storage.getStorage();
+    local_settings.eat_count = index + 1;
     Storage.setStorage(local_settings);
 });
 
@@ -256,6 +271,12 @@ document.addEventListener("click", startMusic);
 auto_fullscreen.addEventListener("change", (event) => {
     const settings = Storage.getStorage();
     settings.auto_fullscreen = event.target.checked;
+    Storage.setStorage(settings);
+});
+
+leaky_walls.addEventListener("change", (event) => {
+    const settings = Storage.getStorage();
+    settings.leaky_walls = event.target.checked;
     Storage.setStorage(settings);
 });
 

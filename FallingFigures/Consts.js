@@ -11,6 +11,9 @@ export const DEF_SELECTED_DIFCL_LEVEL = 2;
 export const DEF_SELECTED_GAME_SIZE = 2;
 export const DEF_SELECTED_MIRRORING_ENABLE = false;
 
+export const DEF_LEAKY_WALLS = true;
+export const DEF_EAT_COUNT = 2;
+
 export const DEF_MASTER_VOLUME = 0.7;
 export const DEF_MUSIC_VOLUME = 0.3;
 export const DEF_EFFECTS_VOLUME = 1;
@@ -67,4 +70,4 @@ export const FIGURES_SETS_DEFAULT_ENABLED = ["figures_4"];
 export const GAMES_LIST = ["Falling Figures", "Long Worm"];
 export const DEFAULT_GAME_ENABLED = 0;
 
-export const SETTINGS_VERSION = 0;
+export const SETTINGS_VERSION = 1;

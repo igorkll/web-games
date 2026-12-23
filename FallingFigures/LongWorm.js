@@ -113,7 +113,7 @@ function game_process(div_timer_period) {
             }
         }
 
-        if (head_pos_x) break;
+        if (head_pos_x != null) break;
     }
 
     let new_head_pos_x = head_pos_x;
@@ -222,7 +222,7 @@ function game_process(div_timer_period) {
     if (!multibreak) gamewin();
 }
 
-export function start(default_period=1000, period_level_div=1.05, eat_count=2) {
+export function start(default_period=1000, period_level_div=1.05, eat_count=2, leaky_walls=false) {
     current_game = {};
     current_game.blinking_pattern_offset = 0;
     current_game.direction = 0;
@@ -230,7 +230,8 @@ export function start(default_period=1000, period_level_div=1.05, eat_count=2) {
     current_game.current_super_eat_count = 0;
     current_game.max_super_eat_count = 1;
     current_game.len = 3;
-    current_game.leaky_walls = true;
+    current_game.leaky_walls = leaky_walls;
+    current_game.spawn_super_eat = true;
     
     current_game.raw_game_array = [];
     current_game.worm_levels = [];
