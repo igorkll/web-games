@@ -94,6 +94,7 @@ const selecterGhostType = document.getElementById("selecter-ghost-type");
 const selecterDifclLevel = document.getElementById("selecter-difcl-level");
 const selecterGameSize = document.getElementById("selecter-game-size");
 const auto_fullscreen = document.getElementById("menu-auto-fullscreen");
+const mirroring_enable = document.getElementById("menu-mirroring-enable");
 
 let _settings = Storage.getStorage();
 
@@ -104,14 +105,15 @@ const reset_settings = () => {
     
     settings.auto_fullscreen = true;
     settings.figures_sets = structuredClone(Consts.FIGURES_SETS_DEFAULT_ENABLED);
-
+    
+    settings.current_game = Consts.DEFAULT_GAME_ENABLED;
     settings.selected_background = Consts.DEF_SELECTED_BACKGROUND;
     settings.selected_music = Consts.DEF_SELECTED_MUSIC;
     settings.selected_random_type = Consts.DEF_SELECTED_RANDOM_TYPE;
     settings.selected_ghost_type = Consts.DEF_SELECTED_GHOST_TYPE;
     settings.selected_difcl_level = Consts.DEF_SELECTED_DIFCL_LEVEL;
     settings.selected_game_size = Consts.DEF_SELECTED_GAME_SIZE;
-    settings.current_game = Consts.DEFAULT_GAME_ENABLED;
+    settings.selected_mirroring_enable = Consts.DEF_SELECTED_MIRRORING_ENABLE;
 
     Storage.setStorage(settings);
     return settings;
@@ -126,13 +128,14 @@ const update_settings = () => {
 
     settings.settings_version = Consts.SETTINGS_VERSION;
     
+    settings.current_game = settings.current_game ?? Consts.DEFAULT_GAME_ENABLED;
     settings.selected_background = settings.selected_background ?? Consts.DEF_SELECTED_BACKGROUND;
     settings.selected_music = settings.selected_music ?? Consts.DEF_SELECTED_MUSIC;
     settings.selected_random_type = settings.selected_random_type ?? Consts.DEF_SELECTED_RANDOM_TYPE;
     settings.selected_ghost_type = settings.selected_ghost_type ?? Consts.DEF_SELECTED_GHOST_TYPE;
     settings.selected_difcl_level = settings.selected_difcl_level ?? Consts.DEF_SELECTED_DIFCL_LEVEL;
     settings.selected_game_size = settings.selected_game_size ?? Consts.DEF_SELECTED_GAME_SIZE;
-    settings.current_game = settings.current_game ?? Consts.DEFAULT_GAME_ENABLED;
+    settings.selected_mirroring_enable = settings.selected_mirroring_enable ?? Consts.DEF_SELECTED_MIRRORING_ENABLE;
 
     Storage.setStorage(settings);
     return settings;
@@ -150,6 +153,7 @@ const update_ui_settings = (initial=false) => {
     selectGame(settings.current_game);
 
     auto_fullscreen.checked = settings.auto_fullscreen;
+    mirroring_enable.checked = settings.selected_mirroring_enable;
 
     selectBackground(BackgroundList.list[settings.selected_background].url, initial);
     if (!initial) selectMusic(MusicList.list[settings.selected_music].url);
@@ -253,6 +257,12 @@ document.addEventListener("click", startMusic);
 auto_fullscreen.addEventListener("change", (event) => {
     const settings = Storage.getStorage();
     settings.auto_fullscreen = event.target.checked;
+    Storage.setStorage(settings);
+});
+
+mirroring_enable.addEventListener("change", (event) => {
+    const settings = Storage.getStorage();
+    settings.selected_mirroring_enable = event.target.checked;
     Storage.setStorage(settings);
 });
 

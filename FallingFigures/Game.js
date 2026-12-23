@@ -279,23 +279,20 @@ function updateKeyboardLayout() {
     enable_list.down = true;
     enable_list.left = true;
     enable_list.right = true;
+    enable_list.up = true;
 
     const storage = Storage.getStorage();
     switch (storage.current_game) {
         case 0:
             enable_list.action1 = true;
-            enable_list.action2 = true;
-            enable_list.action3 = true;
-            break;
-
-        case 1:
-            enable_list.up = true;
+            enable_list.action2 = storage.selected_mirroring_enable;
+            enable_list.action3 = storage.selected_mirroring_enable;
             break;
     }
 
     for (const key of keys_list) {
         const el = document.getElementById(guiNames[key]);
-        if (Object.hasOwn(enable_list, key)) {
+        if (Object.hasOwn(enable_list, key) && enable_list[key]) {
             el.classList.remove("game-disabled-control");
         } else {
             el.classList.add("game-disabled-control");

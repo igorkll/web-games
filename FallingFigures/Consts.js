@@ -9,6 +9,7 @@ export const DEF_SELECTED_RANDOM_TYPE = 1;
 export const DEF_SELECTED_GHOST_TYPE = 3;
 export const DEF_SELECTED_DIFCL_LEVEL = 2;
 export const DEF_SELECTED_GAME_SIZE = 2;
+export const DEF_SELECTED_MIRRORING_ENABLE = false;
 
 export const DEF_MASTER_VOLUME = 0.7;
 export const DEF_MUSIC_VOLUME = 0.3;
