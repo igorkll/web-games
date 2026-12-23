@@ -23,10 +23,12 @@ export const game_buttons = {
     action1: false
 };
 
-function updateGameArrayBlocks() {
+function updateGameArrayBlocks(force=false) {
     document.querySelectorAll('.game-block').forEach(el => {
-        el.style.width = el.offsetHeight + 'px';
-        el.style.border = `${el.offsetHeight / 10}px solid #2e2e2e93`;
+        if (force || !el.classList.contains("not-calc-width")) {
+            el.style.width = el.offsetHeight + 'px';
+            el.style.border = `${el.offsetHeight / 10}px solid #2e2e2e93`;
+        }
     });
 }
 
@@ -308,4 +310,4 @@ function updateKeyboardLayout() {
     }
 }
 
-updateGameArrayBlocks();
+updateGameArrayBlocks(true);
