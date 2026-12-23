@@ -82,11 +82,13 @@ function spawn_eat(supereat=false) {
 }
 
 function gameover() {
+    print_game_array();
     Effects.playSound("gameover");
     Game.gameover();
 }
 
 function gamewin() {
+    print_game_array();
     Effects.playSound("win");
     Game.gameover(true);
 }
