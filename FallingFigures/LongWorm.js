@@ -61,17 +61,69 @@ function gameover() {
 }
 
 function game_process() {
+    let head_pos_x;
+    let head_pos_y;
+
     for (let iy = 0; iy < Game.game_size_y; iy++) {
         for (let ix = 0; ix < Game.game_size_x; ix++) {
             const id = current_game.raw_game_array[iy][ix];
             
+            if (id == HEAD_ID) {
+                head_pos_x = ix;
+                head_pos_y = iy;
+                break;
+            }
         }
+
+        if (head_pos_x) break;
     }
+
+    let new_head_pos_x = head_pos_x;
+    let new_head_pos_y = head_pos_y;
+
+    switch (current_game.direction) {
+        case 0:
+            new_head_pos_y--;
+            break;
+
+        case 1:
+            new_head_pos_x++;
+            break;
+
+        case 2:
+            new_head_pos_y++;
+            break;
+
+        case 3:
+            new_head_pos_x--;
+            break;
+    }
+
+    if (current_game.leaky_walls) {
+        if (new_head_pos_x < 0) new_head_pos_x = Game.game_size_x - 1;
+        else if (new_head_pos_x >= Game.game_size_x) new_head_pos_x = 0;
+
+        if (new_head_pos_y < 0) new_head_pos_y = Game.game_size_y - 1;
+        else if (new_head_pos_y >= Game.game_size_y) new_head_pos_y = 0;
+    } else if (new_head_pos_x < 0 || new_head_pos_y < 0 || new_head_pos_x >= Game.game_size_x || new_head_pos_y >= Game.game_size_y) {
+        gameover();
+        return;
+    }
+
+    current_game.raw_game_array[head_pos_y][head_pos_x] = BODY_ID;
+    current_game.worm_levels[head_pos_y][head_pos_x] = current_game.len;
+
+    current_game.raw_game_array[new_head_pos_y][new_head_pos_x] = HEAD_ID;
+    current_game.worm_levels[new_head_pos_y][new_head_pos_x] = 0;
 }
 
 export function start(default_period=1000, period_level_div=1.05, eat_count=2) {
     current_game = {};
     current_game.blinking_pattern_offset = 0;
+    current_game.direction = 0;
+    current_game.eated = 0;
+    current_game.len = 3;
+    current_game.leaky_walls = true;
     
     current_game.raw_game_array = [];
     current_game.worm_levels = [];
@@ -84,13 +136,12 @@ export function start(default_period=1000, period_level_div=1.05, eat_count=2) {
         }
     }
 
-    const def_worm_len = 3;
-    for (let i = 0; i < def_worm_len; i++) {
+    for (let i = 0; i < current_game.len; i++) {
         const iy = Math.floor(Game.game_size_y / 2) + i;
         const ix = Math.floor(Game.game_size_x / 2);
         current_game.raw_game_array[iy][ix] = i == 0 ? 2 : 1;
         if (i > 0) {
-            current_game.worm_levels[iy][ix] = def_worm_len - i;
+            current_game.worm_levels[iy][ix] = current_game.len - i;
         }
     }
 
