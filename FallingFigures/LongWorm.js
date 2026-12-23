@@ -328,12 +328,15 @@ export function start(default_period=1000, period_level_div=1.05, eat_count=2) {
                 }
 
                 if ((Game.game_buttons[key] && !old_game_buttons[key]) || (uptimes[key][1] >= 0 && uptime_ms - uptimes[key][0] >= Consts.AUTOPRESS_DELAY_MS && uptime_ms - uptimes[key][1] >= Consts.AUTOPRESS_PERIOD_MS)) {
-                    timer_restart();
-                    if (uptimes[key][0] < 0) uptimes[key][0] = uptime_ms;
-                    uptimes[key][1] = uptime_ms;
-                    Effects.playSound("click");
-                    current_game.direction = index;
-                    timer_cb();
+                    if ((current_game.direction == 0 && index == 2) || (current_game.direction == 1 && index == 3) || (current_game.direction == 2 && index == 0) || (current_game.direction == 3 && index == 1)) {
+                    } else {
+                        timer_restart();
+                        if (uptimes[key][0] < 0) uptimes[key][0] = uptime_ms;
+                        uptimes[key][1] = uptime_ms;
+                        Effects.playSound("click");
+                        current_game.direction = index;
+                        timer_cb();
+                    }
                 }
 
                 index++;
