@@ -110,11 +110,35 @@ function game_process() {
         return;
     }
 
+    let len_added = false;
+    if (current_game.eated > 0) {
+        current_game.eated--;
+        current_game.len++;
+        len_added = true;
+    }
+
     current_game.raw_game_array[head_pos_y][head_pos_x] = BODY_ID;
     current_game.worm_levels[head_pos_y][head_pos_x] = current_game.len;
 
     current_game.raw_game_array[new_head_pos_y][new_head_pos_x] = HEAD_ID;
     current_game.worm_levels[new_head_pos_y][new_head_pos_x] = 0;
+
+    if (len_added) {
+        current_game.worm_levels[head_pos_y][head_pos_x]--;
+    } else {
+        for (let iy = 0; iy < Game.game_size_y; iy++) {
+            for (let ix = 0; ix < Game.game_size_x; ix++) {
+                current_game.worm_levels[iy][ix]--;
+                if (current_game.worm_levels[iy][ix] < 0) {
+                    current_game.worm_levels[iy][ix] = 0;
+                }
+
+                if (current_game.worm_levels[iy][ix] == 0 && current_game.raw_game_array[iy][ix] == BODY_ID) {
+                    current_game.raw_game_array[iy][ix] = EMPTY_ID;
+                }
+            }
+        }
+    }
 }
 
 export function start(default_period=1000, period_level_div=1.05, eat_count=2) {
