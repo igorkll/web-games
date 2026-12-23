@@ -222,9 +222,17 @@ function game_process(div_timer_period) {
     if (!multibreak) gamewin();
 }
 
+function checkTwoDirsInvalid(val1, val2) {
+    return (val1 == 0 && val2 == 2) ||
+            (val1 == 1 && val2 == 3) ||
+            (val1 == 2 && val2 == 0) ||
+            (val1 == 3 && val2 == 1);
+}
+
 export function start(default_period=1000, period_level_div=1.05, eat_count=2, leaky_walls=false) {
     current_game = {};
     current_game.blinking_pattern_offset = 0;
+    current_game.old_direction = 0;
     current_game.direction = 0;
     current_game.eated = 0;
     current_game.current_super_eat_count = 0;
@@ -279,6 +287,10 @@ export function start(default_period=1000, period_level_div=1.05, eat_count=2, l
     };
 
     timer_cb = () => {
+        if (checkTwoDirsInvalid(current_game.direction, current_game.old_direction)) {
+            current_game.direction = current_game.old_direction;
+        }
+
         if (current_game.spawn_super_eat) {
             if (current_game.current_super_eat_count < current_game.max_super_eat_count) {
                 current_game.current_super_eat_count++;
@@ -286,8 +298,11 @@ export function start(default_period=1000, period_level_div=1.05, eat_count=2, l
             }
             current_game.spawn_super_eat = false;
         }
+        
         game_process(div_timer_period);
         print_game_array();
+
+        current_game.old_direction = current_game.direction;
     };
 
     timerId = setInterval(timer_cb, current_period);
@@ -376,16 +391,15 @@ export function start(default_period=1000, period_level_div=1.05, eat_count=2, l
                     uptimes[key][1] = -1;
                 }
 
-                if ((Game.game_buttons[key] && !old_game_buttons[key]) || (uptimes[key][1] >= 0 && uptime_ms - uptimes[key][0] >= Consts.AUTOPRESS_DELAY_MS && uptime_ms - uptimes[key][1] >= Consts.AUTOPRESS_PERIOD_MS)) {
-                    if ((current_game.direction == 0 && index == 2) || (current_game.direction == 1 && index == 3) || (current_game.direction == 2 && index == 0) || (current_game.direction == 3 && index == 1)) {
-                    } else {
-                        timer_restart();
-                        if (uptimes[key][0] < 0) uptimes[key][0] = uptime_ms;
-                        uptimes[key][1] = uptime_ms;
-                        Effects.playSound("click");
-                        current_game.direction = index;
-                        timer_cb();
-                    }
+                let forceMode = uptimes[key][1] >= 0 && uptime_ms - uptimes[key][0] >= Consts.AUTOPRESS_DELAY_MS && uptime_ms - uptimes[key][1] >= Consts.AUTOPRESS_PERIOD_MS;
+
+                if (((Game.game_buttons[key] && !old_game_buttons[key]) || forceMode) && !checkTwoDirsInvalid(current_game.direction, index)) {
+                    if (forceMode) timer_restart();
+                    if (uptimes[key][0] < 0) uptimes[key][0] = uptime_ms;
+                    uptimes[key][1] = uptime_ms;
+                    Effects.playSound("click");
+                    current_game.direction = index;
+                    if (forceMode) timer_cb();
                 }
 
                 index++;
