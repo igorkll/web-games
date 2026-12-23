@@ -43,6 +43,18 @@
     overflow: auto;
 }
 
+.menu-disabling-part {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 15px;
+}
+
+.menu-disabling-part.disabled {
+    display: none;
+}
+
 .menu-main.selected {
     opacity: 1;
     pointer-events: auto;

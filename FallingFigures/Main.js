@@ -333,8 +333,14 @@ function setTitle(title) {
     menu_title.textContent = title;
 }
 
+function updateEnabledSetup(index) {
+    document.querySelectorAll(".menu-disabling-part").forEach(part => part.classList.add("disabled"));
+    document.querySelectorAll(`.menu-disabling-part-idx-${index}`).forEach(part => part.classList.remove("disabled"));
+}
+
 function selectGame(index) {
     setTitle(Consts.GAMES_LIST[index]);
+    updateEnabledSetup(index);
 }
 
 function switchGame(offset) {
