@@ -1,5 +1,5 @@
 
-export function randomInt(min, max) {
+export function randomInt(min, max) { //включительно
     return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 

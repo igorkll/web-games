@@ -6,12 +6,28 @@ import * as Effects from './Effects.js';
 
 let current_game = null;
 
-const WORM_COLORS = [null, "#089700", "#fce300", "#cf1c00"];
+const EMPTY_ID = 0;
+const BODY_ID = 1;
+const HEAD_ID = 2;
+const EAT_ID = 3;
+const SUPER_EAT_ID = 4;
+
+const super_eat_color2 = "#c100cf";
+const worm_colors = [null, "#089700", "#fce300", "#cf1c00", "#7c00cf"];
 
 function print_game_array() {
     for (let iy = 0; iy < Game.game_size_y; iy++) {
         for (let ix = 0; ix < Game.game_size_x; ix++) {
-            Game.game_array[iy][ix].style.backgroundColor = WORM_COLORS[current_game.raw_game_array[iy][ix]];
+            const id = current_game.raw_game_array[iy][ix];
+            const el = Game.game_array[iy][ix];
+
+            if (id == SUPER_EAT_ID && current_game.blinking_pattern_offset % 2 == 0) {
+                el.style.backgroundColor = super_eat_color2;
+            } else {
+                el.style.backgroundColor = worm_colors[id];
+            }
+
+            //el.textContent = current_game.worm_levels[iy][ix];
         }
     }
 
@@ -27,23 +43,55 @@ function print_game_array() {
     }
 }
 
-function spawn_eat() {
+function spawn_eat(supereat=false) {
+    while (true) {
+        let ix = Utils.randomInt(0, Game.game_size_x - 1);
+        let iy = Utils.randomInt(0, Game.game_size_y - 1);
+        
+        if (current_game.raw_game_array[iy][ix] == EMPTY_ID) {
+            current_game.raw_game_array[iy][ix] = supereat ? SUPER_EAT_ID : EAT_ID;
+            break;
+        }
+    }
+}
 
+function gameover() {
+    Effects.playSound("gameover");
+    Game.gameover();
+}
+
+function game_process() {
+    for (let iy = 0; iy < Game.game_size_y; iy++) {
+        for (let ix = 0; ix < Game.game_size_x; ix++) {
+            const id = current_game.raw_game_array[iy][ix];
+            
+        }
+    }
 }
 
 export function start(default_period=1000, period_level_div=1.05, eat_count=2) {
     current_game = {};
+    current_game.blinking_pattern_offset = 0;
     
     current_game.raw_game_array = [];
+    current_game.worm_levels = [];
     for (let iy = 0; iy < Game.game_size_y; iy++) {
         current_game.raw_game_array[iy] = [];
+        current_game.worm_levels[iy] = [];
         for (let ix = 0; ix < Game.game_size_x; ix++) {
             current_game.raw_game_array[iy][ix] = 0;
+            current_game.worm_levels[iy][ix] = 0;
         }
     }
 
-    for (let i = 0; i < 3; i++) {
-        current_game.raw_game_array[Math.floor(Game.game_size_y / 2) + i][Math.floor(Game.game_size_x / 2)] = i == 0 ? 2 : 1;
+    const def_worm_len = 3;
+    for (let i = 0; i < def_worm_len; i++) {
+        const iy = Math.floor(Game.game_size_y / 2) + i;
+        const ix = Math.floor(Game.game_size_x / 2);
+        current_game.raw_game_array[iy][ix] = i == 0 ? 2 : 1;
+        if (i > 0) {
+            current_game.worm_levels[iy][ix] = def_worm_len - i;
+        }
     }
 
     for (let i = 0; i < eat_count; i++) {
@@ -78,13 +126,14 @@ export function start(default_period=1000, period_level_div=1.05, eat_count=2) {
     };
 
     timer_cb = () => {
+        game_process();
         print_game_array();
     };
 
     timerId = setInterval(timer_cb, current_period);
 
     function animTimerCb() {
-        current_game.figure_blinking_pattern_offset = current_game.figure_blinking_pattern_offset + 1;
+        current_game.blinking_pattern_offset = current_game.blinking_pattern_offset + 1;
         print_game_array();
     }
 
