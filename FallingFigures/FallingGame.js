@@ -140,6 +140,19 @@ function rotate_figure(figure, times = 1) {
     return result;
 }
 
+function mirror_figure(figure, vertical=false) {
+    let result = figure.map(row => [...row]);
+
+    if (vertical) {
+        result.reverse();
+    } else {
+        result = result.map(row => row.reverse());
+    }
+
+    result.def_colors = figure.def_colors;
+    return result;
+}
+
 function burn_line(burn_index) {
     for (let iy = burn_index - 1; iy >= 0; iy--) {
         for (let ix = 0; ix < Game.game_size_x; ix++) {
@@ -337,6 +350,15 @@ function action_rotate_figure() {
     return false;
 }
 
+function action_mirror_figure(vertical=false) {
+    let mirrored_figure = mirror_figure(current_game.figure, vertical);
+    if (!check_figure_collision(current_game.figure_x, current_game.figure_y, mirrored_figure)) {
+        current_game.figure = mirrored_figure;
+        return true;
+    }
+    return false;
+}
+
 function action_offset_figure(offsetX) {
     if (!check_figure_collision(current_game.figure_x + offsetX, current_game.figure_y, current_game.figure)) {
         current_game.figure_x += offsetX;
@@ -345,7 +367,7 @@ function action_offset_figure(offsetX) {
     return false;
 }
 
-export function start(figures, figures_mt, default_period=1000, period_level_div=1.05, random_type=1, ghost_type=2) {
+export function start(figures, figures_mt, default_period=1000, period_level_div=1.05, random_type=1, ghost_type=2, withMirroring=true) {
     current_game = {};
     current_game.ghost_type = ghost_type;
     current_game.figures = figures ?? ConstData.figures_4;
@@ -527,6 +549,26 @@ export function start(figures, figures_mt, default_period=1000, period_level_div
                     print_game_array();
                 } else {
                     Effects.playSound("blocked");
+                }
+            }
+
+            if (withMirroring) {
+                if (Game.game_buttons.action2 && !old_game_buttons.action2) {
+                    if (action_mirror_figure(false)) {
+                        Effects.playSound("rotate");
+                        print_game_array();
+                    } else {
+                        Effects.playSound("blocked");
+                    }
+                }
+
+                if (Game.game_buttons.action3 && !old_game_buttons.action3) {
+                    if (action_mirror_figure(true)) {
+                        Effects.playSound("rotate");
+                        print_game_array();
+                    } else {
+                        Effects.playSound("blocked");
+                    }
                 }
             }
             

@@ -220,6 +220,10 @@
     background-color: #919191;
 }
 
+.game-control-pad-button-red {
+    color: red;
+}
+
 .game-modal {
     width: min(400px, 85%);
     height: min(300px, 85%);
@@ -249,4 +253,9 @@
 .game-modal-bg.selected {
     opacity: 1;
     pointer-events: auto;
+}
+
+.game-disabled-control {
+    opacity: 0;
+    pointer-events: none;
 }

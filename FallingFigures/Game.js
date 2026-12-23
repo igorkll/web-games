@@ -32,23 +32,40 @@ function updateGameArrayBlocks() {
 
 window.addEventListener('resize', updateGameArrayBlocks);
 
-function realStart() {
-    if (game_funcs_tbl) return;
-    
+function gameCreate() {
     const storage = Storage.getStorage();
     const difcl_level = Consts.DIFCL_LEVELS[storage.selected_difcl_level];
-    const figures = [];
-    const figures_mt = [];
 
-    for (const figure_set_key of storage.figures_sets) {
-        const figure_set = ConstData[figure_set_key];
-        figures_mt.push(figure_set);
-        for (const figure of figure_set) {
-            figures.push(figure);
+    switch (storage.current_game) {
+        case 0: {
+            const figures = [];
+            const figures_mt = [];
+
+            const storage = Storage.getStorage();
+            for (const figure_set_key of storage.figures_sets) {
+                const figure_set = ConstData[figure_set_key];
+                figures_mt.push(figure_set);
+                for (const figure of figure_set) {
+                    figures.push(figure);
+                }
+            }
+
+            game_funcs_tbl = FallingGame.start(figures, figures_mt, difcl_level.default_period, difcl_level.period_level_div, storage.selected_random_type, storage.selected_ghost_type);
+            break;
+        }
+
+        case 1: {
+            game_funcs_tbl = LongWorm.start(difcl_level.default_period, difcl_level.period_level_div);
+            break;
         }
     }
+}
 
-    game_funcs_tbl = FallingGame.start(figures, figures_mt, difcl_level.default_period, difcl_level.period_level_div, storage.selected_random_type, storage.selected_ghost_type);
+function realStart() {
+    if (game_funcs_tbl) return;
+
+    updateKeyboardLayout();
+    gameCreate();
 }
 
 function realStop() {
@@ -191,11 +208,15 @@ document.getElementById("open-exit-modal").addEventListener("click", () => {
 document.addEventListener("pointerdown", (e) => enableControlPad(e.pointerType === "touch"));
 document.addEventListener("pointermove", (e) => enableControlPad(e.pointerType === "touch"));
 
+const guiNames = {}
+
 function bindGuiButton(id, key) {
+    guiNames[key] = id;
+
     const el = document.getElementById(id);
     
     el.addEventListener("pointerdown", () => {
-        if (!game_buttons[key]) {
+        if (!game_buttons[key] && !el.classList.contains("game-disabled-control")) {
             game_buttons[key] = true;
             if (game_funcs_tbl && !game_funcs_tbl.pause_flag) game_funcs_tbl.control_update();
         }
@@ -213,8 +234,10 @@ function bindGuiButton(id, key) {
 }
 
 function bindKeyboardButton(keycode, key) {
+    const el = document.getElementById(guiNames[key]);
+
     document.addEventListener('keydown', (event) => {
-        if (event.code === keycode && !game_buttons[key]) {
+        if (event.code === keycode && !game_buttons[key] && !el.classList.contains("game-disabled-control")) {
             game_buttons[key] = true;
             if (game_funcs_tbl && !game_funcs_tbl.pause_flag) game_funcs_tbl.control_update();
         }
@@ -233,6 +256,8 @@ bindGuiButton("gui-key-left", "left");
 bindGuiButton("gui-key-right", "right");
 bindGuiButton("gui-key-down", "down");
 bindGuiButton("gui-key-action1", "action1");
+bindGuiButton("gui-key-action2", "action2");
+bindGuiButton("gui-key-action3", "action3");
 
 bindKeyboardButton("KeyW", "up");
 bindKeyboardButton("KeyS", "down");
@@ -244,5 +269,38 @@ bindKeyboardButton("ArrowLeft", "left");
 bindKeyboardButton("ArrowRight", "right");
 bindKeyboardButton("Space", "action1");
 bindKeyboardButton("Enter", "action1");
+bindKeyboardButton("KeyQ", "action2");
+bindKeyboardButton("KeyE", "action3");
+
+const keys_list = ["up", "down", "left", "right", "action1", "action2", "action3"];
+function updateKeyboardLayout() {
+    const enable_list = {}
+
+    enable_list.down = true;
+    enable_list.left = true;
+    enable_list.right = true;
+
+    const storage = Storage.getStorage();
+    switch (storage.current_game) {
+        case 0:
+            enable_list.action1 = true;
+            enable_list.action2 = true;
+            enable_list.action3 = true;
+            break;
+
+        case 1:
+            enable_list.up = true;
+            break;
+    }
+
+    for (const key of keys_list) {
+        const el = document.getElementById(guiNames[key]);
+        if (Object.hasOwn(enable_list, key)) {
+            el.classList.remove("game-disabled-control");
+        } else {
+            el.classList.add("game-disabled-control");
+        }
+    }
+}
 
 updateGameArrayBlocks();
