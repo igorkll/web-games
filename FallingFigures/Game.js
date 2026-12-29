@@ -36,9 +36,16 @@ window.addEventListener('resize', updateGameArrayBlocks);
 
 function getShowNextFigureZoneSize() {
     const storage = Storage.getStorage();
-    
+
     if (storage.show_next_figure && Consts.SHOW_NEXT_FIGURE_GAMES.includes(storage.current_game)) {
-        return Consts.SHOW_NEXT_FIGURE_ZONE_MAX;
+        let size = 0;
+        for (const figure_set_key of storage.figures_sets) {
+            const figure_set = ConstData[figure_set_key];
+            if (figure_set[0].length > size) {
+                size = figure_set[0].length;
+            }
+        }
+        return size;
     }
 
     return 0;
