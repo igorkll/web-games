@@ -26,8 +26,12 @@ export const game_buttons = {
 function updateGameArrayBlocks(force=false) {
     document.querySelectorAll('.game-block').forEach(el => {
         if (force || !el.classList.contains("not-calc-width")) {
+            let val = 0;
+            
             el.style.width = el.offsetHeight + 'px';
-            el.style.border = `${el.offsetHeight / 10}px solid #2e2e2e93`;
+            val = el.offsetHeight;
+
+            el.style.border = `${val / 10}px solid #2e2e2e93`;
         }
     });
 }
