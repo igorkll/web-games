@@ -35,10 +35,12 @@ function updateGameArrayBlocks(force=false) {
             }
         });
 
-        const hor_blocks_count = game_size_x + 1 + getShowNextFigureZoneSize();
-        const block_gap = window.innerHeight * 0.002;
-        const block_size = ref_block.offsetHeight;
-        use_vertical = hor_blocks_count * (block_gap + block_size) > game_zone_visual.offsetWidth;
+        if (ref_block) {
+            const hor_blocks_count = game_size_x + 1 + getShowNextFigureZoneSize();
+            const block_gap = window.innerHeight * 0.002;
+            const block_size = ref_block.offsetHeight;
+            use_vertical = hor_blocks_count * (block_gap + block_size) > game_zone_visual.offsetWidth;
+        }
     }
 
     if (use_vertical) {
