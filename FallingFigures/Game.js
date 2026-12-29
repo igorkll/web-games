@@ -26,19 +26,22 @@ export const game_buttons = {
 const game_zone_visual = document.querySelector(".game-zone-visual");
 
 function updateGameArrayBlocks(force=false) {
-    let ref_block = null;
-    document.querySelectorAll('.game-block').forEach(el => {
-        if (el.classList.contains("not-calc-width")) {
-            ref_block = el;
-        }
-    });
+    let use_vertical = false;
+    if (!force) {
+        let ref_block = null;
+        document.querySelectorAll('.game-block').forEach(el => {
+            if (!el.classList.contains("not-calc-width")) {
+                ref_block = el;
+            }
+        });
 
-    const hor_blocks_count = game_size_x + 1 + getShowNextFigureZoneSize();
-    const block_gap = window.innerHeight * 0.002;
-    const block_size = ref_block.offsetHeight;
+        const hor_blocks_count = game_size_x + 1 + getShowNextFigureZoneSize();
+        const block_gap = window.innerHeight * 0.002;
+        const block_size = ref_block.offsetHeight;
+        use_vertical = hor_blocks_count * (block_gap + block_size) > game_zone_visual.offsetWidth;
+    }
 
-    console.log(hor_blocks_count, block_gap, block_size, (hor_blocks_count * (block_gap + block_size)), game_zone_visual.offsetHeight);
-    if (!force && (hor_blocks_count * (block_gap + block_size)) > game_zone_visual.offsetHeight) {
+    if (use_vertical) {
         game_zone_visual.classList.add("game-zone-visual-vertical");
         document.querySelectorAll('.game-block').forEach(el => {
             if (force || !el.classList.contains("not-calc-width")) {
@@ -57,7 +60,7 @@ function updateGameArrayBlocks(force=false) {
     }
 }
 
-window.addEventListener('resize', updateGameArrayBlocks);
+window.addEventListener('resize', () => updateGameArrayBlocks());
 
 function getShowNextFigureZoneSize() {
     const storage = Storage.getStorage();
