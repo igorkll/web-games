@@ -10,6 +10,7 @@ export const DEF_SELECTED_GHOST_TYPE = 3;
 export const DEF_SELECTED_DIFCL_LEVEL = 2;
 export const DEF_SELECTED_GAME_SIZE = 2;
 export const DEF_SELECTED_MIRRORING_ENABLE = false;
+export const DEF_SHOW_NEXT_FIGURE = true;
 
 export const DEF_LEAKY_WALLS = true;
 export const DEF_EAT_COUNT = 2;
@@ -71,3 +72,6 @@ export const GAMES_LIST = ["Falling Figures", "Long Worm"];
 export const DEFAULT_GAME_ENABLED = 0;
 
 export const SETTINGS_VERSION = 1;
+
+export const SHOW_NEXT_FIGURE_ZONE_MAX = 7;
+export const SHOW_NEXT_FIGURE_GAMES = [0];

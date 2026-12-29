@@ -95,6 +95,7 @@ const selecterDifclLevel = document.getElementById("selecter-difcl-level");
 const selecterGameSize = document.getElementById("selecter-game-size");
 const auto_fullscreen = document.getElementById("menu-auto-fullscreen");
 const mirroring_enable = document.getElementById("menu-mirroring-enable");
+const show_next_figure_enable = document.getElementById("menu-show-next-figure");
 const leaky_walls = document.getElementById("menu-leaky-walls");
 const selecterEatCount = document.getElementById("selecter-eat-count");
 
@@ -115,6 +116,7 @@ const reset_settings = () => {
     settings.selected_difcl_level = Consts.DEF_SELECTED_DIFCL_LEVEL;
     settings.selected_game_size = Consts.DEF_SELECTED_GAME_SIZE;
     settings.selected_mirroring_enable = Consts.DEF_SELECTED_MIRRORING_ENABLE;
+    settings.show_next_figure = Consts.DEF_SHOW_NEXT_FIGURE;
     settings.leaky_walls = Consts.DEF_LEAKY_WALLS;
     settings.eat_count = Consts.DEF_EAT_COUNT;
 
@@ -139,6 +141,7 @@ const update_settings = () => {
     settings.selected_difcl_level = settings.selected_difcl_level ?? Consts.DEF_SELECTED_DIFCL_LEVEL;
     settings.selected_game_size = settings.selected_game_size ?? Consts.DEF_SELECTED_GAME_SIZE;
     settings.selected_mirroring_enable = settings.selected_mirroring_enable ?? Consts.DEF_SELECTED_MIRRORING_ENABLE;
+    settings.show_next_figure = settings.show_next_figure ?? Consts.DEF_SHOW_NEXT_FIGURE;
     settings.leaky_walls = settings.leaky_walls ?? Consts.DEF_LEAKY_WALLS;
     settings.eat_count = settings.eat_count ?? Consts.DEF_EAT_COUNT;
 
@@ -159,6 +162,7 @@ const update_ui_settings = (initial=false) => {
 
     auto_fullscreen.checked = settings.auto_fullscreen;
     mirroring_enable.checked = settings.selected_mirroring_enable;
+    show_next_figure_enable.checked = settings.show_next_figure;
     leaky_walls.checked = settings.leaky_walls;
 
     fillSelecterSelect(selecterEatCount, settings.eat_count - 1);
@@ -283,6 +287,12 @@ leaky_walls.addEventListener("change", (event) => {
 mirroring_enable.addEventListener("change", (event) => {
     const settings = Storage.getStorage();
     settings.selected_mirroring_enable = event.target.checked;
+    Storage.setStorage(settings);
+});
+
+show_next_figure_enable.addEventListener("change", (event) => {
+    const settings = Storage.getStorage();
+    settings.show_next_figure = event.target.checked;
     Storage.setStorage(settings);
 });
 

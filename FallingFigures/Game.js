@@ -34,6 +34,16 @@ function updateGameArrayBlocks(force=false) {
 
 window.addEventListener('resize', updateGameArrayBlocks);
 
+function getShowNextFigureZoneSize() {
+    const storage = Storage.getStorage();
+    
+    if (storage.show_next_figure && Consts.SHOW_NEXT_FIGURE_GAMES.includes(storage.current_game)) {
+        return Consts.SHOW_NEXT_FIGURE_ZONE_MAX;
+    }
+
+    return 0;
+}
+
 function gameCreate() {
     const storage = Storage.getStorage();
     const difcl_level = Consts.DIFCL_LEVELS[storage.selected_difcl_level];
@@ -52,7 +62,7 @@ function gameCreate() {
                 }
             }
 
-            game_funcs_tbl = FallingGame.start(figures, figures_mt, difcl_level.default_period, difcl_level.period_level_div, storage.selected_random_type, storage.selected_ghost_type);
+            game_funcs_tbl = FallingGame.start(figures, figures_mt, difcl_level.default_period, difcl_level.period_level_div, storage.selected_random_type, storage.selected_ghost_type, storage.selected_mirroring_enable, getShowNextFigureZoneSize());
             break;
         }
 
@@ -106,14 +116,22 @@ export function start() {
     game_size_x = gameSize[0];
     game_size_y = gameSize[1];
 
-    game_zone.style.gridTemplateColumns = `repeat(${game_size_x}, 1fr)`;
+    let show_next_figure_zone = getShowNextFigureZoneSize();
+    let game_size_x_with_additional = game_size_x;
+    if (show_next_figure_zone > 0) game_size_x_with_additional += 1 + show_next_figure_zone;
+
+    game_zone.style.gridTemplateColumns = `repeat(${game_size_x_with_additional}, 1fr)`;
     game_zone.style.gridTemplateRows = `repeat(${game_size_y}, 1fr)`;
 
     for (let iy = 0; iy < game_size_y; iy++) {
         game_array[iy] = [];
-        for (let ix = 0; ix < game_size_x; ix++) {
+        for (let ix = 0; ix < game_size_x_with_additional; ix++) {
             const element = document.createElement("div")
             element.classList.add("game-block");
+
+            if (ix >= game_size_x && !(ix >= game_size_x + 1 && iy < show_next_figure_zone)) {
+                element.style.opacity = '0';
+            }
 
             game_array[iy][ix] = element;
             game_zone.appendChild(element);

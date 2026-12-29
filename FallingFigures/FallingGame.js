@@ -383,7 +383,7 @@ function action_offset_figure(offsetX) {
     return false;
 }
 
-export function start(figures, figures_mt, default_period=1000, period_level_div=1.05, random_type=1, ghost_type=2, withMirroring=true) {
+export function start(figures, figures_mt, default_period=1000, period_level_div=1.05, random_type=1, ghost_type=2, withMirroring=false, show_next_figure_zone_size=0) {
     current_game = {};
     current_game.ghost_type = ghost_type;
     current_game.figures = figures ?? ConstData.figures_4;
@@ -412,7 +412,36 @@ export function start(figures, figures_mt, default_period=1000, period_level_div
         }
     }
 
+    const update_next_figure_zone_size = (next_figure) => {
+        if (show_next_figure_zone_size == 0) return;
+
+        let dimensions = get_figure_dimensions(next_figure);
+
+        let zone_x = Game.game_size_x + 1;
+        let zone_y = 0;
+        
+        let zone_iy = zone_y;
+        for (let iy = 0; iy < show_next_figure_zone_size; iy++) {
+            let zone_ix = zone_x;
+            for (let ix = 0; ix < show_next_figure_zone_size; ix++) {
+                const el = Game.game_array[zone_iy][zone_ix];
+                const iix = ix + dimensions[0];
+                const iiy = iy + dimensions[1];
+                if (ix < dimensions[2] && iy < dimensions[3] && next_figure[iiy][iix]) {
+                    el.style.backgroundColor = next_figure[iiy][iix];
+                    el.classList.add("game-block-used");
+                } else {
+                    el.style.backgroundColor = '';
+                    el.classList.remove("game-block-used");
+                }
+                zone_ix++;
+            }
+            zone_iy++;
+        }
+    }
+
     current_game.next_figure = raw_figure_select();
+    update_next_figure_zone_size(current_game.next_figure);
     
     const reselect_figure = () => {
         let dimensions = get_figure_dimensions(current_game.next_figure);
@@ -425,6 +454,7 @@ export function start(figures, figures_mt, default_period=1000, period_level_div
         current_game.figure_blinking = current_game.figure_penetrating;
 
         current_game.next_figure = raw_figure_select();
+        update_next_figure_zone_size(current_game.next_figure);
     };
 
     reselect_figure();
