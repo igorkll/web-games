@@ -38,6 +38,10 @@
     padding: 15px;
 }
 
+.game-zone-visual-vertical {
+    flex-direction: row;
+}
+
 .game-bar {
     display: flex;
     flex-direction: row;

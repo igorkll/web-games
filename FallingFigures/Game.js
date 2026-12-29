@@ -23,17 +23,38 @@ export const game_buttons = {
     action1: false
 };
 
-function updateGameArrayBlocks(force=false) {
-    document.querySelectorAll('.game-block').forEach(el => {
-        if (force || !el.classList.contains("not-calc-width")) {
-            let val = 0;
-            
-            el.style.width = el.offsetHeight + 'px';
-            val = el.offsetHeight;
+const game_zone_visual = document.querySelector(".game-zone-visual");
 
-            el.style.border = `${val / 10}px solid #2e2e2e93`;
+function updateGameArrayBlocks(force=false) {
+    let ref_block = null;
+    document.querySelectorAll('.game-block').forEach(el => {
+        if (el.classList.contains("not-calc-width")) {
+            ref_block = el;
         }
     });
+
+    const hor_blocks_count = game_size_x + 1 + getShowNextFigureZoneSize();
+    const block_gap = window.innerHeight * 0.002;
+    const block_size = ref_block.offsetHeight;
+
+    console.log(hor_blocks_count, block_gap, block_size, (hor_blocks_count * (block_gap + block_size)), game_zone_visual.offsetHeight);
+    if (!force && (hor_blocks_count * (block_gap + block_size)) > game_zone_visual.offsetHeight) {
+        game_zone_visual.classList.add("game-zone-visual-vertical");
+        document.querySelectorAll('.game-block').forEach(el => {
+            if (force || !el.classList.contains("not-calc-width")) {
+                el.style.height = el.offsetWidth + 'px';
+                el.style.border = `${el.offsetWidth / 10}px solid #2e2e2e93`;
+            }
+        });
+    } else {
+        game_zone_visual.classList.remove("game-zone-visual-vertical");
+        document.querySelectorAll('.game-block').forEach(el => {
+            if (force || !el.classList.contains("not-calc-width")) {
+                el.style.width = el.offsetHeight + 'px';
+                el.style.border = `${el.offsetHeight / 10}px solid #2e2e2e93`;
+            }
+        });
+    }
 }
 
 window.addEventListener('resize', updateGameArrayBlocks);
